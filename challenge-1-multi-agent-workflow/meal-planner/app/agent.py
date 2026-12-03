@@ -38,6 +38,7 @@ recipe_planner = Agent(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
+    output_key="meal_plan",
     description=(
         "Specialist chef agent that formulates creative, balanced weekly meal plans "
         "and detailed recipes matching requested cuisines, serving counts, and dietary guidelines."
@@ -66,6 +67,7 @@ allergen_analyst = Agent(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
+    output_key="allergen_analysis",
     description=(
         "Specialist food safety and nutrition agent that audits recipes for allergens and dietary conflicts, "
         "detects hidden derivatives, and recommends safe ingredient substitutions."
@@ -100,6 +102,7 @@ grocery_compiler = Agent(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
+    output_key="grocery_list",
     description=(
         "Specialist grocery organization agent that aggregates ingredients from all planned meals, "
         "scales quantities, and builds a categorized shopping list."

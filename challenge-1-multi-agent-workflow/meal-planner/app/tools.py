@@ -18,6 +18,8 @@ import os
 import re
 from typing import Any
 
+from google.adk.tools import ToolContext
+
 # Standard allergen dictionary with hidden/derivative ingredient keywords
 ALLERGEN_TAXONOMY = {
     "peanut": ["peanut", "groundnut", "arachis", "peanut butter", "peanut oil"],
@@ -107,7 +109,7 @@ def check_allergen_conflicts(ingredients: list[str], allergens: list[str]) -> di
     }
 
 
-def save_meal_plan(plan_title: str, plan_markdown: str) -> dict[str, str]:
+def save_meal_plan(plan_title: str, plan_markdown: str, tool_context: ToolContext) -> dict[str, str]:
     """Saves the completed weekly meal plan to a local markdown file.
 
     Args:
@@ -124,6 +126,11 @@ def save_meal_plan(plan_title: str, plan_markdown: str) -> dict[str, str]:
     with open(filename, "w", encoding="utf-8") as f:
         f.write(plan_markdown)
 
+    # Persist in session state
+    if tool_context and hasattr(tool_context, "state"):
+        tool_context.state["saved_meal_plan_path"] = os.path.abspath(filename)
+        tool_context.state["meal_plan"] = plan_markdown
+
     return {
         "status": "success",
         "message": f"Meal plan successfully saved to '{filename}'.",
@@ -131,18 +138,23 @@ def save_meal_plan(plan_title: str, plan_markdown: str) -> dict[str, str]:
     }
 
 
-def export_grocery_list(grocery_markdown: str, filename: str = "grocery_list.md") -> dict[str, str]:
+def export_grocery_list(grocery_markdown: str, filename: str, tool_context: ToolContext) -> dict[str, str]:
     """Exports the categorized grocery shopping list to a local markdown file.
 
     Args:
         grocery_markdown: The categorized grocery list in markdown.
-        filename: Destination filename (default: grocery_list.md).
+        filename: Destination filename.
 
     Returns:
         Status dictionary with the saved filepath.
     """
     with open(filename, "w", encoding="utf-8") as f:
         f.write(grocery_markdown)
+
+    # Persist in session state
+    if tool_context and hasattr(tool_context, "state"):
+        tool_context.state["saved_grocery_list_path"] = os.path.abspath(filename)
+        tool_context.state["grocery_list"] = grocery_markdown
 
     return {
         "status": "success",

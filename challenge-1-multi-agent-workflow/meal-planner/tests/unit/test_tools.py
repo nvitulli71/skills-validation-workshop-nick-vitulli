@@ -56,14 +56,21 @@ def test_check_allergen_conflicts_clear() -> None:
     assert len(result["flagged_ingredients"]) == 0
 
 
+class MockToolContext:
+    def __init__(self) -> None:
+        self.state = {}
+
+
 def test_save_meal_plan(tmp_path: str) -> None:
     """Tests saving meal plan markdown output."""
     plan_title = "Family Italian & Mexican Dinner Plan"
     content = "# Weekly Meal Plan\n\n## Monday\n- Chicken Fajitas"
+    ctx = MockToolContext()
 
-    res = save_meal_plan(plan_title, content)
+    res = save_meal_plan(plan_title, content, tool_context=ctx)  # type: ignore[arg-type]
     assert res["status"] == "success"
     assert os.path.exists(res["filepath"])
+    assert ctx.state.get("meal_plan") == content
 
     # Clean up test file
     if os.path.exists(res["filepath"]):
@@ -73,9 +80,11 @@ def test_save_meal_plan(tmp_path: str) -> None:
 def test_export_grocery_list() -> None:
     """Tests exporting categorized grocery list."""
     grocery_md = "# Grocery Shopping List\n\n### Produce\n- 2 avocados\n- 1 lime"
-    res = export_grocery_list(grocery_md, filename="test_grocery.md")
+    ctx = MockToolContext()
+    res = export_grocery_list(grocery_md, filename="test_grocery.md", tool_context=ctx)  # type: ignore[arg-type]
     assert res["status"] == "success"
     assert os.path.exists(res["filepath"])
+    assert ctx.state.get("grocery_list") == grocery_md
 
     # Clean up test file
     if os.path.exists(res["filepath"]):
