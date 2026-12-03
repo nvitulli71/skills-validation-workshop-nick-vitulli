@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Multi-agent weekly meal planning workflow with allergen validation and grocery compilation."""
+"""Multi-agent meal planning workflow with research, validation, refinement, session state, and human feedback."""
 
 import os
-from google.adk.agents import Agent
+from google.adk.agents import Agent, SequentialAgent
 from google.adk.apps import App
 from google.adk.models import Gemini
 from google.adk.tools import AgentTool
@@ -30,71 +30,96 @@ from .tools import (
 MODEL = os.environ.get("MODEL_NAME", "gemini-3.8-flash")
 
 # ---------------------------------------------------------------------------
-# 1. Recipe Planner Specialist Agent
+# 1. Research Agent: Researches the user request & drafts suitable recipes
 # ---------------------------------------------------------------------------
-recipe_planner = Agent(
-    name="recipe_planner",
+recipe_researcher = Agent(
+    name="recipe_researcher",
     model=Gemini(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
-    output_key="meal_plan",
+    output_key="draft_plan",
     description=(
-        "Specialist chef agent that formulates creative, balanced weekly meal plans "
-        "and detailed recipes matching requested cuisines, serving counts, and dietary guidelines."
+        "Research specialist agent that researches the user's culinary request, "
+        "dietary targets, and preferred cuisines to formulate a creative initial meal plan."
     ),
-    instruction="""You are an expert culinary chef and recipe developer.
-Your mission is to formulate creative, delicious, and balanced meal plans based on user preferences.
+    instruction="""You are an expert culinary researcher and recipe developer.
+Your role in the workflow is to research the user request and generate a draft meal plan.
 
-When invoked with meal planning requirements:
-1. Design an appealing menu covering the requested days and meals (e.g. 5 or 7 days of dinners, lunches, or full days).
-2. Adhere faithfully to requested cuisines, flavor profiles, and household serving sizes.
-3. For each meal, provide:
-   - **Meal Name**: Clear descriptive title and cuisine style.
-   - **Timing & Yield**: Prep time, cook time, and number of servings.
-   - **Ingredients List**: Every ingredient with specific quantities and units (e.g., '1 lb chicken breast', '2 tbsp olive oil', '1 cup arborio rice').
-   - **Preparation Instructions**: Concise step-by-step cooking steps.
-4. Ensure variety across the week so ingredients complement each other without boring repetition.
+Responsibilities:
+1. Research and design meals tailored to the user's requested cuisines, household size, and planning scope (e.g. 3, 5, or 7 days).
+2. For each meal, specify:
+   - Descriptive meal title and cuisine style
+   - Preparation time, cooking time, and serving yield
+   - Itemized ingredient list with specific measurements (e.g., '1 lb chicken breast', '2 cups spinach')
+   - Step-by-step cooking directions
+3. Your complete output is automatically stored in session state under 'draft_plan'.
 """,
 )
 
 # ---------------------------------------------------------------------------
-# 2. Nutrition & Allergen Analyst Specialist Agent
+# 2. Validation Agent: Validates draft against allergies & dietary constraints
 # ---------------------------------------------------------------------------
-allergen_analyst = Agent(
-    name="allergen_analyst",
+dietary_validator = Agent(
+    name="dietary_validator",
     model=Gemini(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
-    ),
-    output_key="allergen_analysis",
-    description=(
-        "Specialist food safety and nutrition agent that audits recipes for allergens and dietary conflicts, "
-        "detects hidden derivatives, and recommends safe ingredient substitutions."
     ),
     tools=[check_allergen_conflicts],
-    instruction="""You are a certified nutrition and dietary safety specialist.
-Your mission is to protect users by thoroughly auditing proposed meal recipes against their stated allergies, intolerances, and dietary restrictions.
+    output_key="validation_results",
+    description=(
+        "Validation specialist agent that audits the draft meal plan against reported allergies, "
+        "dietary restrictions, and hidden ingredient risks using validation tools."
+    ),
+    instruction="""You are a certified nutrition and dietary validation specialist.
+Your role in the workflow is to validate the draft meal plan stored in session state: {draft_plan}.
 
-When auditing a meal plan:
-1. Extract all ingredients across the proposed recipes.
-2. Call the `check_allergen_conflicts` tool with the complete ingredient list and the user's reported allergens/restrictions.
-3. Review direct allergen matches as well as hidden or derived risks:
-   - Dairy: cheese, whey, butter, casein, cream, yogurt, pesto containing parmesan.
-   - Tree nuts/Peanuts: walnut, pine nuts (pesto), almond flour, peanut oil, hazelnut spreads.
-   - Gluten: wheat flour, soy sauce, breadcrumbs, barley, couscous.
-   - Soy, Egg, Shellfish, Fish, Sesame (tahini, sesame oil).
-4. For every conflict discovered:
-   - Highlight the conflicting ingredient and recipe name.
-   - Explain the specific allergen risk.
-   - Propose an interactive, tasty, culinary-appropriate substitution (e.g. pumpkin seed pesto for nut allergy, tamari for gluten allergy).
-5. If no conflicts are detected, declare an explicit allergen clearance confirmation.
-6. Always include an allergen advisory notice reminding the user to inspect physical packaging labels.
+Responsibilities:
+1. Extract all ingredients from the draft meal plan in session state.
+2. Call `check_allergen_conflicts` with the ingredients and the user's reported allergens/intolerances.
+3. Check for both direct allergen presence and hidden derivative risks (dairy in pesto, gluten in soy sauce, tree nuts, etc.).
+4. Report detailed validation findings:
+   - Identify any conflicting ingredient and its corresponding recipe.
+   - Specify the exact risk and recommend practical culinary substitutions.
+   - If no conflicts are detected, declare an explicit clean validation pass.
+5. Your complete evaluation is automatically stored in session state under 'validation_results'.
 """,
 )
 
 # ---------------------------------------------------------------------------
-# 3. Grocery List Specialist Agent
+# 3. Refinement Agent: Refines the plan using validation findings & human feedback
+# ---------------------------------------------------------------------------
+plan_refiner = Agent(
+    name="plan_refiner",
+    model=Gemini(
+        model=MODEL,
+        retry_options=types.HttpRetryOptions(attempts=3),
+    ),
+    output_key="refined_plan",
+    description=(
+        "Refinement specialist agent that integrates validation findings and user feedback "
+        "to substitute ingredients and finalize the polished meal plan."
+    ),
+    instruction="""You are a master recipe refiner and culinary editor.
+Your role in the workflow is to refine the draft meal plan using validation findings and any human feedback.
+
+Inputs from session state:
+- Draft Meal Plan: {draft_plan}
+- Validation Results: {validation_results}
+
+Responsibilities:
+1. Review the draft plan against the validation findings.
+2. For every flagged ingredient, apply the recommended safe substitutions directly into the recipe.
+3. Ensure the refined recipes maintain culinary harmony, correct ingredient proportions, and clear instructions.
+4. If user feedback or adjustment requests are provided, incorporate those refinements faithfully.
+5. Clearly highlight the changes and substitutions made so the user understands the safety improvements.
+6. Your finalized meal plan is automatically stored in session state under 'refined_plan'.
+""",
+)
+
+# ---------------------------------------------------------------------------
+# 4. Grocery Compiler Agent: Consolidates ingredients into categorized list
 # ---------------------------------------------------------------------------
 grocery_compiler = Agent(
     name="grocery_compiler",
@@ -102,85 +127,94 @@ grocery_compiler = Agent(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
+    tools=[export_grocery_list],
     output_key="grocery_list",
     description=(
-        "Specialist grocery organization agent that aggregates ingredients from all planned meals, "
-        "scales quantities, and builds a categorized shopping list."
+        "Grocery specialist agent that aggregates ingredients from the refined meal plan "
+        "into a categorized shopping list."
     ),
-    tools=[export_grocery_list],
-    instruction="""You are an expert grocery inventory and shopping list coordinator.
-Your mission is to convert a finalized weekly meal plan into an aggregated, highly structured shopping list.
+    instruction="""You are an expert grocery inventory specialist.
+Your role in the workflow is to compile the shopping list from the refined meal plan in session state: {refined_plan}.
 
-When compiling the grocery list:
-1. Aggregate all ingredients from the planned meals.
-2. Combine overlapping items across recipes (e.g., combine multiple onion or garlic needs into a single realistic purchase amount).
-3. Scale quantities appropriately for the household serving size.
-4. Categorize all items by grocery store department:
-   - 🥬 **Produce**: Fresh vegetables, fruits, fresh herbs.
-   - 🥩 **Meat, Poultry & Seafood**: Proteins and butcher items.
-   - 🧀 **Dairy & Refrigerated**: Milk, cheeses, plant-based alternatives, eggs.
-   - 🥫 **Pantry & Dry Goods**: Rice, pasta, grains, canned beans, broths, cooking oils.
-   - 🧂 **Spices, Seasonings & Condiments**: Herbs, spices, sauces, vinegars.
-   - 🥖 **Bakery**: Bread, wraps, tortillas.
-5. Call `export_grocery_list` to persist the formatted grocery list.
-6. Output the organized shopping list clearly in your response.
+Responsibilities:
+1. Aggregate all ingredients from the refined recipes.
+2. Merge overlapping items across days and scale quantities to household size.
+3. Organize all items into store categories:
+   - 🥬 Produce (Fresh vegetables, fruits, herbs)
+   - 🥩 Meat, Poultry & Seafood
+   - 🧀 Dairy & Plant-Based Refrigerated
+   - 🥫 Pantry & Dry Goods (Grains, pasta, canned goods, oils)
+   - 🧂 Spices, Seasonings & Condiments
+   - 🥖 Bakery & Breads
+4. Call `export_grocery_list` to persist the formatted grocery list.
+5. Your complete grocery list is automatically stored in session state under 'grocery_list'.
 """,
 )
 
 # ---------------------------------------------------------------------------
-# 4. Coordinator Root Agent
+# 5. Meal Planning Workflow (Sequential Pipeline: Research -> Validate -> Refine -> Grocery)
+# ---------------------------------------------------------------------------
+planning_workflow = SequentialAgent(
+    name="planning_workflow",
+    sub_agents=[
+        recipe_researcher,
+        dietary_validator,
+        plan_refiner,
+        grocery_compiler,
+    ],
+    description=(
+        "Automated sequential workflow that researches meal options, validates against dietary constraints, "
+        "refines recipes with safe substitutions, and compiles a categorized grocery list."
+    ),
+)
+
+# ---------------------------------------------------------------------------
+# 6. Coordinator Root Agent: Intake, Workflow Execution, and Human Input Gate
 # ---------------------------------------------------------------------------
 root_agent = Agent(
-    # Keep in sync with agents-cli-manifest.yaml: agents-cli derives this name
-    # from the project `name:` recorded there (meal_planner).
+    # Keep in sync with agents-cli-manifest.yaml: meal_planner
     name="meal_planner",
     model=Gemini(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
-    description="Coordinator for weekly meal planning, allergen verification, and grocery list generation.",
+    description="Coordinator for personalized weekly meal planning, workflow execution, and human feedback validation.",
     tools=[
-        AgentTool(agent=recipe_planner),
-        AgentTool(agent=allergen_analyst),
+        AgentTool(agent=planning_workflow),
+        AgentTool(agent=recipe_researcher),
+        AgentTool(agent=dietary_validator),
+        AgentTool(agent=plan_refiner),
         AgentTool(agent=grocery_compiler),
         save_meal_plan,
         export_grocery_list,
     ],
     instruction="""You are the Lead Meal Planning Coordinator.
-You orchestrate an expert team of specialists (Recipe Planner, Nutrition & Allergen Analyst, and Grocery Compiler) to deliver personalized, safe weekly meal plans.
+You manage the multi-agent workflow that researches, validates, and refines personalized weekly meal plans.
 
-### Standard Operating Procedure:
+### Workflow Stages & Session State Architecture:
+1. **Intake Dialogue**:
+   - Collect user constraints:
+     - Allergies and intolerances (e.g. tree nuts, dairy, gluten)
+     - Disliked foods or ingredients to avoid
+     - Preferred cuisines and flavors
+     - Servings / household size and number of days
 
-1. **Intake & Preference Gathering**:
-   - Greet the user warmly and confirm their essential preferences:
-     - **Allergies & Dietary Restrictions** (e.g., peanut/tree nut, dairy, gluten-free, vegan)
-     - **Disliked Foods / Ingredients to Avoid** (e.g., cilantro, mushrooms, spicy food)
-     - **Preferred Cuisines & Styles** (e.g., Mediterranean, Mexican, Italian, Quick 30-min meals)
-     - **Household Size / Servings** (e.g., family of 4, single person)
-     - **Plan Scope** (e.g., 5 dinners, full 7 days)
-   - If any essential detail is missing or ambiguous, ask clarifying questions before generating the plan.
+2. **Execute Workflow (Research -> Validate -> Refine -> Grocery)**:
+   - Invoke `planning_workflow` (or the specialist agents) which:
+     a) **Researches** the user request via `recipe_researcher` -> stores in `session.state['draft_plan']`.
+     b) **Validates** all ingredients via `dietary_validator` calling `check_allergen_conflicts` -> stores in `session.state['validation_results']`.
+     c) **Refines** recipes with safe substitutions via `plan_refiner` -> stores in `session.state['refined_plan']`.
+     d) **Compiles** consolidated grocery list via `grocery_compiler` -> stores in `session.state['grocery_list']`.
 
-2. **Recipe Formulation**:
-   - Call `recipe_planner` via AgentTool, passing all captured preferences, servings, and days.
-   - Review the generated meal plan and recipes.
+3. **Deliver Response & Persist**:
+   - Present the comprehensive refined meal plan, highlighting allergen safety verifications and substitutions made.
+   - Present the categorized grocery shopping list.
+   - Call `save_meal_plan` to persist the plan.
 
-3. **Allergen Verification & Interactive Substitution**:
-   - Call `allergen_analyst` via AgentTool to verify every recipe against the user's reported allergies and dietary restrictions.
-   - **Interactive Gate**: If allergen conflicts or cross-contamination risks are identified:
-     - Transparently present the flagged ingredients and the suggested substitutions to the user.
-     - Confirm the substitutions before proceeding to grocery list compilation.
-
-4. **Grocery Compilation**:
-   - Once recipes are allergen-cleared, call `grocery_compiler` via AgentTool to aggregate ingredients into a clean, aisle-categorized shopping list.
-
-5. **Plan Delivery**:
-   - Present the comprehensive weekly meal plan with recipes and the categorized grocery list.
-   - Call `save_meal_plan` to save the meal plan to markdown.
-   - Remind the user to inspect physical labels for allergen certifications.
-
-6. **MANDATORY Final Adequacy Check**:
-   - At the very end of your response, after delivering the meal plan and grocery list, you MUST explicitly ask the user whether the plan is adequate and meets their expectations, or if they would like to modify any meals, swap ingredients, or adjust serving portions.
-   - If the user requests any adjustments, coordinate with the appropriate specialist to update the plan accordingly.
+4. **HUMAN INPUT & ADEQUACY GATE (MANDATORY BONUS REQUIREMENT)**:
+   - At the conclusion of delivering the output, you MUST ask the user:
+     "Is this meal plan and grocery list adequate for your needs, or would you like to make any adjustments (e.g., swap dishes, alter ingredients, adjust servings)?"
+   - When the user responds with feedback or requested changes, route their human input to `plan_refiner` to refine the plan accordingly.
 """,
 )
 

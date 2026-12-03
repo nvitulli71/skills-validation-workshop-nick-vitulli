@@ -2,29 +2,14 @@
 
 A multi-agent meal planning workflow built with the Google Agent Development Kit (ADK) and `agents-cli`.
 
-## Architecture
+## Requirements Coverage
 
-This project implements an **Expanded Multi-Agent Suite** with a Coordinator and three dedicated specialist agents:
-
-1. **Lead Meal Planning Coordinator (`meal_planner`)**:
-   - Manages conversational intake with the user (allergies, disliked foods, favorite cuisines, servings/household size, planning duration).
-   - Coordinates specialist delegation via ADK `AgentTool`s.
-   - Manages the interactive allergen substitution gate.
-   - **Adequacy Feedback Gate**: Concludes the workflow by explicitly asking the user whether the response is adequate or if adjustments are required.
-
-2. **Recipe Planner Specialist (`recipe_planner`)**:
-   - Creates creative, balanced daily breakfast/lunch/dinner menus adhering to cuisines, servings, and dietary profiles.
-   - Formulates detailed ingredient lists with measurements and clear cooking instructions.
-
-3. **Nutrition & Allergen Analyst (`allergen_analyst`)**:
-   - Audits all recipe ingredients against the user's reported allergies and dietary restrictions.
-   - Uses the `check_allergen_conflicts` tool to detect direct allergens and hidden derivatives (e.g., dairy in pesto, gluten in soy sauce).
-   - Recommends safe and culinary-appropriate substitutions.
-
-4. **Grocery List Specialist (`grocery_compiler`)**:
-   - Aggregates ingredients across all scheduled meals.
-   - Consolidates duplicate items and scales quantities to household size.
-   - Groups items into standard grocery store aisles (Produce, Meat & Seafood, Dairy, Pantry, Spices, Bakery).
+| Requirement | Implementation |
+| :--- | :--- |
+| **1. Multi-agent system** | Orchestrated by Coordinator agent (`meal_planner`) with specialized agents: `recipe_researcher`, `dietary_validator`, `plan_refiner`, and `grocery_compiler`. |
+| **2. Workflow to research, validate, and refine** | Explicit sequential workflow pipeline (`planning_workflow`):<br>1. **Research**: Researches cuisines, servings, and drafts initial meals.<br>2. **Validate**: Validates ingredients against reported allergens and dietary restrictions using `check_allergen_conflicts`.<br>3. **Refine**: Resolves conflicts with safe culinary substitutions and refines recipes.<br>4. **Grocery**: Consolidates ingredients into an aisle-categorized shopping list. |
+| **3. Pass data using session state** | Inter-agent communication is fully decoupled via `session.state`:<br>• `recipe_researcher` → `output_key="draft_plan"`<br>• `dietary_validator` → reads `{draft_plan}`, writes `output_key="validation_results"`<br>• `plan_refiner` → reads `{draft_plan}` & `{validation_results}`, writes `output_key="refined_plan"`<br>• `grocery_compiler` → reads `{refined_plan}`, writes `output_key="grocery_list"`<br>• Tools read/write state using `ToolContext`. |
+| **4. Bonus: Human input / adequacy check** | The Coordinator concludes every response with an explicit **Human Input & Adequacy Gate**: asks whether the plan meets expectations or if adjustments are desired, routing human feedback to `plan_refiner`. |
 
 ## Project Structure
 
@@ -32,8 +17,8 @@ This project implements an **Expanded Multi-Agent Suite** with a Coordinator and
 meal-planner/
 ├── app/
 │   ├── __init__.py
-│   ├── agent.py            # Coordinator & specialist agent definitions
-│   ├── tools.py            # Allergen checking and file export tools
+│   ├── agent.py            # Workflow, Coordinator, and specialist agent definitions
+│   ├── tools.py            # Allergen checking and file export tools with ToolContext
 │   └── fast_api_app.py     # FastAPI application server
 ├── tests/
 │   ├── unit/
@@ -41,7 +26,8 @@ meal-planner/
 │   │   └── test_dummy.py
 │   └── integration/
 │       ├── test_agent.py   # Streaming integration test
-│       └── test_meal_plan_flow.py # End-to-end multi-agent test
+│       ├── test_meal_plan_flow.py  # End-to-end multi-agent test
+│       └── test_session_state.py   # State and workflow verification
 ├── .env                    # Vertex AI / Gemini API configuration
 ├── agents-cli-manifest.yaml# Manifest metadata
 └── pyproject.toml          # Dependencies and configuration
@@ -61,5 +47,5 @@ agents-cli playground
 
 ### 3. Run Automated Tests
 ```bash
-uv run pytest tests/unit tests/integration/test_agent.py
+uv run pytest tests/unit tests/integration/test_session_state.py
 ```
