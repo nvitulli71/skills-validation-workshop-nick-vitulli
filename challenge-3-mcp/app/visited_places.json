@@ -1,0 +1,23 @@
+[
+  {
+    "name": "New York City",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "date": "2026-05-15",
+    "reason": "Tech Conference"
+  },
+  {
+    "name": "Boston",
+    "latitude": 42.3601,
+    "longitude": -71.0589,
+    "date": "2026-08-20",
+    "reason": "Family Vacation"
+  },
+  {
+    "name": "Tokyo, Japan",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "date": "2025-11-10",
+    "reason": ""
+  }
+]
