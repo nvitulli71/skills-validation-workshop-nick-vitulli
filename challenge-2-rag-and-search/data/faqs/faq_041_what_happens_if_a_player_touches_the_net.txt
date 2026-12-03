@@ -1,0 +1,7 @@
+Slap-Ball Official Knowledge Base - FAQ-041
+Category: Net Contact
+
+Question: What happens if a player touches the net during play?
+
+Answer:
+Any physical contact with the kinetic net mesh or boundary antenna while the ball is live constitutes an immediate 'Net-Touch Fault', awarding 1 point and service to the opposing team.

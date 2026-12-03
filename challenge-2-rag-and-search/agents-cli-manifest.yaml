@@ -1,0 +1,10 @@
+schema_version: "1.0"
+project:
+  name: "challenge-2-rag-and-search"
+  framework: "adk"
+  language: "python"
+  agent_directory: "app"
+  guidance_filename: "GEMINI.md"
+deployment:
+  target: "prototype"
+  region: "us-central1"

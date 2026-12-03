@@ -1,0 +1,7 @@
+Slap-Ball Official Knowledge Base - FAQ-011
+Category: Scoring
+
+Question: How does scoring work in Slap-Ball?
+
+Answer:
+Slap-Ball utilizes rally scoring. Games are played as a best of 3 or best of 5 sets. Each standard set is played to 21 points, and a team must win by at least 2 points. If tied at 20-20, play continues until a 2-point margin is achieved (capped at 28 points).

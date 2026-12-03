@@ -1,0 +1,10 @@
+# Google Cloud Project Configuration
+project_id           = "your-gcp-project-id"
+region               = "us-central1"
+location             = "global"
+
+# Optional Customizations
+bucket_name          = "" # Leave empty to auto-generate <project_id>-slap-ball-rag-bucket
+data_store_id        = "slap-ball-faq-store"
+service_account_name = "slap-ball-agent-sa"
+enable_apis          = true

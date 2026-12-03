@@ -1,0 +1,7 @@
+Slap-Ball Official Knowledge Base - FAQ-029
+Category: Officiating & Technology
+
+Question: What technology is used for officiating Slap-Ball?
+
+Answer:
+Matches utilize 'PalmEye' 240fps optical tracking cameras, audio-frequency acoustic sensors on the net and ball, and radar speed guns to automatically validate open-hand contact, in/out calls, and Thunder-Slap velocity.
