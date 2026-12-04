@@ -21,7 +21,7 @@ from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from mcp import StdioServerParameters
 from google.genai import types
 
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-2.5-flash"
 
 # Current python executable path
 python_executable = sys.executable

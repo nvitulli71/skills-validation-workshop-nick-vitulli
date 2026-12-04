@@ -1,92 +1,125 @@
-# challenge-3-mcp
+# Challenge 3: Model Context Protocol (MCP) Multi-Agent System
 
-
-Agent generated with `agents-cli` version `1.8.0`
-
-## Project Structure
-
-```
-challenge-3-mcp/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   ├── fast_api_app.py        # FastAPI Backend server
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
-```
-
-> 💡 **Tip:** Use [Antigravity CLI](https://antigravity.google/) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
-
-## Requirements
-
-Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
-
-
-## Quick Start
-
-Install `agents-cli` and its skills if not already installed:
-
-```bash
-uvx google-agents-cli setup
-```
-
-Install required packages:
-
-```bash
-agents-cli install
-```
-
-Test the agent with a local web server:
-
-```bash
-agents-cli playground
-```
-
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        || [A2A Inspector](https://github.com/a2aproject/a2a-inspector) | Launch A2A Protocol Inspector                                                        |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
+This repository contains **Challenge 3**, a multi-agent system powered by Google ADK (Agent Development Kit) and Model Context Protocol (MCP). The root agent acts as a **Travel Manager**, delegating travel and geography requests between a custom local FastMCP server and an external OpenStreetMap MCP server.
 
 ---
 
-## Development
+## 🏗️ System Architecture
 
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
-
-## Deployment
-
-```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
+```
+                                  ┌───────────────────────────────┐
+                                  │      Root Router Agent        │
+                                  │       (challenge_3_mcp)        │
+                                  └───────────────┬───────────────┘
+                                                  │
+                      ┌───────────────────────────┴───────────────────────────┐
+                      ▼                                                       ▼
+      ┌───────────────────────────────┐                       ┌───────────────────────────────┐
+      │     places_tracker_agent      │                       │      osm_distance_agent       │
+      └───────────────┬───────────────┘                       └───────────────┬───────────────┘
+                      │ stdio                                                 │ stdio
+                      ▼                                                       ▼
+      ┌───────────────────────────────┐                       ┌───────────────────────────────┐
+      │      Visited-Places-Server    │                       │        osm-mcp-server         │
+      │        (FastMCP Tool)         │                       │      (OpenStreetMap MCP)      │
+      └───────────────┬───────────────┘                       └───────────────────────────────┘
+                      │
+                      ▼
+            `visited_places.json`
 ```
 
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
+```mermaid
+flowchart TD
+    User([User Request]) --> RootAgent[Root Travel Manager Router]
+    RootAgent -->|Visited history & recording| TrackerAgent[places_tracker_agent]
+    RootAgent -->|Distance & navigation| OSMAgent[osm_distance_agent]
 
-## Observability
+    TrackerAgent -->|MCP stdio| PlacesServer[Visited-Places FastMCP Server]
+    PlacesServer --> Storage[(visited_places.json)]
 
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
+    OSMAgent -->|MCP stdio| OSMServer[OpenStreetMap MCP Server]
+    OSMServer --> ExternalOSM((OpenStreetMap API))
+```
 
-## A2A Inspector
+---
 
-This agent supports the [A2A Protocol](https://a2a-protocol.org/). Use the [A2A Inspector](https://github.com/a2aproject/a2a-inspector) to test interoperability.
-See the [A2A Inspector docs](https://github.com/a2aproject/a2a-inspector) for details.
+## 🤖 Specialized Sub-Agents & MCP Servers
+
+| Sub-Agent Name | Model | MCP Server | Capability / Function |
+| :--- | :--- | :--- | :--- |
+| **`places_tracker_agent`** | `gemini-2.5-flash` | `places_server.py` (FastMCP) | Records visited places (name, lat, long, date, reason) and queries user travel history stored in `visited_places.json`. |
+| **`osm_distance_agent`** | `gemini-2.5-flash` | `osm_mcp_server` (OpenStreetMap) | Calculates geographic distance, routes, and coordinates using OpenStreetMap API tools. |
+
+---
+
+## 📁 Directory Structure
+
+```
+challenge-3-mcp/
+├── app/
+│   ├── agent.py               # Multi-agent definitions & MCP toolset wiring
+│   ├── places_server.py       # Custom FastMCP server for recording/querying places
+│   ├── visited_places.json    # Persistent JSON storage for visited locations
+│   ├── fast_api_app.py        # FastAPI server with SSE and A2A endpoints
+│   └── app_utils/             # Core application and A2A helpers
+├── tests/
+│   ├── unit/                  # Unit tests (places_server FastMCP tools)
+│   ├── integration/           # Integration tests (agent streaming, server SSE, A2A card)
+│   └── eval/                  # Agent evaluation datasets & configs
+├── .env                       # Local environment configuration
+├── pyproject.toml             # Dependencies & pytest config
+└── README.md                  # Challenge 3 documentation
+```
+
+---
+
+## ⚙️ Setup & Configuration
+
+### Prerequisites
+- Python `>= 3.13`
+- `uv` package manager (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
+
+### Environment Variables
+Copy `.env.example` to `.env` and verify your Vertex AI configuration:
+
+```env
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-03-2737ef5429d6
+GOOGLE_CLOUD_LOCATION=us-east1
+```
+
+---
+
+## 🧪 Running Tests
+
+Execute the full test suite (unit + integration + end-to-end A2A tests):
+
+```bash
+uv run pytest
+```
+
+### Individual Test Suites
+```bash
+# Unit tests
+uv run pytest tests/unit
+
+# Integration tests
+uv run pytest tests/integration
+```
+
+---
+
+## 🚀 Local Development
+
+### 1. Launch Playground / CLI
+```bash
+uv run agents-cli playground
+```
+
+### 2. Run Local FastAPI Server
+```bash
+uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8000
+```
+
+- **SSE Streaming Endpoint:** `POST http://127.0.0.1:8000/run_sse`
+- **A2A Agent Card:** `GET http://127.0.0.1:8000/a2a/app/.well-known/agent-card.json`
