@@ -1,12 +1,11 @@
 """Integration test for Routing Agent and Routing MCP Toolset."""
 
-import pytest
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from app.agent import routing_agent, root_agent
+from app.agent import root_agent, routing_agent
 
 
 def test_routing_agent_anchorage_to_girdwood():

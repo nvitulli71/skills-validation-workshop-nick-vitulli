@@ -1,7 +1,7 @@
 """FastMCP Server for Alaska Department of Snow - National Weather Service (NWS) APIs."""
 
 import json
-from typing import Optional
+
 import httpx
 from mcp.server.fastmcp import FastMCP
 
@@ -83,11 +83,11 @@ def get_point_forecast(latitude: float, longitude: float) -> str:
             }, indent=2)
 
     except Exception as e:
-        return json.dumps({"error": f"Failed to retrieve NWS forecast: {str(e)}"})
+        return json.dumps({"error": f"Failed to retrieve NWS forecast: {e!s}"})
 
 
 @mcp.tool()
-def get_active_alerts(area: str = "AK", point: Optional[str] = None) -> str:
+def get_active_alerts(area: str = "AK", point: str | None = None) -> str:
     """Retrieves active weather advisories, blizzard warnings, winter storm watches, and hazards from NWS.
 
     Args:
@@ -141,7 +141,7 @@ def get_active_alerts(area: str = "AK", point: Optional[str] = None) -> str:
             }, indent=2)
 
     except Exception as e:
-        return json.dumps({"error": f"Failed to retrieve NWS alerts: {str(e)}"})
+        return json.dumps({"error": f"Failed to retrieve NWS alerts: {e!s}"})
 
 
 @mcp.tool()
@@ -200,7 +200,7 @@ def get_station_conditions(station_id: str = "PANC") -> str:
             }, indent=2)
 
     except Exception as e:
-        return json.dumps({"error": f"Failed to retrieve observations for {station_clean}: {str(e)}"})
+        return json.dumps({"error": f"Failed to retrieve observations for {station_clean}: {e!s}"})
 
 
 @mcp.tool()

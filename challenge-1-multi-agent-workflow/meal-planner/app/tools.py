@@ -121,7 +121,7 @@ def save_meal_plan(plan_title: str, plan_markdown: str, tool_context: ToolContex
     """
     safe_title = re.sub(r"[^\w\-]", "_", plan_title.lower()).strip("_") or "weekly_meal_plan"
     filename = f"{safe_title}.md"
-    
+
     # Save in current working directory
     with open(filename, "w", encoding="utf-8") as f:
         f.write(plan_markdown)

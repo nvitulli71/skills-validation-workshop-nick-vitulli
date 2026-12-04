@@ -3,7 +3,8 @@
 
 import json
 import os
-from typing import List, Dict, Any
+from typing import Any
+
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("Visited-Places-Server")
@@ -12,18 +13,18 @@ mcp = FastMCP("Visited-Places-Server")
 DATA_FILE = os.path.join(os.path.dirname(__file__), "visited_places.json")
 
 
-def load_places() -> List[Dict[str, Any]]:
+def load_places() -> list[dict[str, Any]]:
     """Load visited places from the local JSON file."""
     if os.path.exists(DATA_FILE):
         try:
-            with open(DATA_FILE, "r", encoding="utf-8") as f:
+            with open(DATA_FILE, encoding="utf-8") as f:
                 return json.load(f)
         except Exception:
             return []
     return []
 
 
-def save_places(places: List[Dict[str, Any]]) -> None:
+def save_places(places: list[dict[str, Any]]) -> None:
     """Save visited places to the local JSON file."""
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(places, f, indent=2)

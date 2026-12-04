@@ -15,7 +15,12 @@
 
 import json
 from unittest.mock import patch
-from app.places_server import add_visited_place, get_visited_places, search_visited_places
+
+from app.places_server import (
+    add_visited_place,
+    get_visited_places,
+    search_visited_places,
+)
 
 
 def test_add_and_get_visited_places(tmp_path):

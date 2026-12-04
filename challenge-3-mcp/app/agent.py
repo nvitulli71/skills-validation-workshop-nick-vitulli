@@ -9,6 +9,7 @@ Integrates:
 
 import os
 import sys
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -18,8 +19,8 @@ from google.adk.apps import App
 from google.adk.models import Gemini
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
-from mcp import StdioServerParameters
 from google.genai import types
+from mcp import StdioServerParameters
 
 MODEL = "gemini-2.5-flash"
 

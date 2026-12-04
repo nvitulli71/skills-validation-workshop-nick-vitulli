@@ -1,11 +1,11 @@
 """Unit tests for Dispatch Tools and Shift Compliance verification."""
 
 import json
-import pytest
+
 from app.tools import (
-    verify_driver_shift_compliance,
-    get_depot_equipment_status,
     generate_dispatch_order,
+    get_depot_equipment_status,
+    verify_driver_shift_compliance,
 )
 
 

@@ -1,11 +1,10 @@
 """Tests to verify agent output_key configurations for state sharing."""
 
-import pytest
 from app.agent import (
+    field_dispatch_agent,
+    policy_rag_agent,
     road_status_agent,
     routing_agent,
-    policy_rag_agent,
-    field_dispatch_agent,
     search_agent,
 )
 

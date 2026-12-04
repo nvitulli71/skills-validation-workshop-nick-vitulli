@@ -31,14 +31,14 @@ def main():
     compare_data = json.loads(proc.stdout)
 
     # 2. Load trace datasets for prompts and responses
-    with open(TRACES_BASELINE_FILE, "r", encoding="utf-8") as f:
+    with open(TRACES_BASELINE_FILE, encoding="utf-8") as f:
         traces_baseline = json.load(f)["eval_cases"]
-    with open(TRACES_CANDIDATE_FILE, "r", encoding="utf-8") as f:
+    with open(TRACES_CANDIDATE_FILE, encoding="utf-8") as f:
         traces_candidate = json.load(f)["eval_cases"]
 
-    with open(BASELINE_FILE, "r", encoding="utf-8") as f:
+    with open(BASELINE_FILE, encoding="utf-8") as f:
         base_raw = json.load(f)
-    with open(CANDIDATE_FILE, "r", encoding="utf-8") as f:
+    with open(CANDIDATE_FILE, encoding="utf-8") as f:
         cand_raw = json.load(f)
 
     # Extract summary metrics
@@ -105,7 +105,7 @@ def generate_markdown(base_metrics, cand_metrics, cases, labels):
     md = []
     md.append("# `agents-cli eval compare` Comparison Report\n")
     md.append("**Evaluation Run Comparison:** Baseline (Simple Prompt) vs Candidate (Optimized Multi-Agent System)\n")
-    md.append(f"**Tool:** `agents-cli eval compare` (v1.8.0)\n")
+    md.append("**Tool:** `agents-cli eval compare` (v1.8.0)\n")
     md.append(f"**Total Scenarios:** {len(cases)}\n\n")
 
     md.append("## Executive Scorecard\n\n")

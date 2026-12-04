@@ -9,7 +9,7 @@ EVAL_RESULTS_PATH = ROOT / "artifacts" / "evaluation_results.json"
 TRACES_DIR = ROOT / "artifacts" / "traces"
 TRACES_DIR.mkdir(parents=True, exist_ok=True)
 
-with open(EVAL_RESULTS_PATH, "r", encoding="utf-8") as f:
+with open(EVAL_RESULTS_PATH, encoding="utf-8") as f:
     data = json.load(f)
 
 results = data.get("results", [])

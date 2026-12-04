@@ -12,8 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from app.agent import app, root_agent
 from google.adk.tools import google_search
+
+from app.agent import app, root_agent
 
 
 def test_root_agent_initialization() -> None:

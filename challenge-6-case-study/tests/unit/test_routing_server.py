@@ -1,12 +1,12 @@
 """Unit tests for Routing MCP server tools (Nominatim & OSRM)."""
 
 import json
-import pytest
+
 from app.mcp_servers.routing_server import (
-    geocode_location,
     calculate_route,
-    get_corridor_route,
     estimate_plow_convoy_time,
+    geocode_location,
+    get_corridor_route,
 )
 
 

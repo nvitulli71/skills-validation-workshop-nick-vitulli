@@ -8,7 +8,6 @@ using two leading options:
 """
 
 import os
-import sys
 import json
 from pathlib import Path
 

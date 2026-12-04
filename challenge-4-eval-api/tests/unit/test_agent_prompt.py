@@ -1,5 +1,3 @@
-import os
-import pytest
 from shop540_support_agent.agent import (
     DETAILED_INSTRUCTIONS,
     SHOP540_POLICIES,

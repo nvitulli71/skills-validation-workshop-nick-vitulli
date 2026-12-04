@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import os
+
 import google.auth
 from google.adk.agents import Agent
 from google.adk.apps import App

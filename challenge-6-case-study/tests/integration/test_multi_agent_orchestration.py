@@ -1,12 +1,11 @@
 """Integration tests for Alaska Department of Snow (ADS) Multi-Agent Orchestration."""
 
-import pytest
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from app.agent import root_agent, field_dispatch_agent
+from app.agent import field_dispatch_agent, root_agent
 
 
 def test_field_dispatch_agent_shift_and_equipment_check():

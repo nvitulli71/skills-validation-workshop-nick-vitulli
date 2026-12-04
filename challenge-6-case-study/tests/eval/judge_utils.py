@@ -3,11 +3,9 @@
 import os
 import threading
 import time
-from typing import Type
 
 from google import genai
 from google.genai import types
-from google.genai.errors import APIError
 from pydantic import BaseModel
 
 _local = threading.local()
@@ -22,7 +20,7 @@ def get_judge_client() -> genai.Client:
 
 def call_judge_with_retry(
     prompt: str,
-    schema: Type[BaseModel],
+    schema: type[BaseModel],
     max_retries: int = 5,
     initial_delay: float = 2.0,
 ):

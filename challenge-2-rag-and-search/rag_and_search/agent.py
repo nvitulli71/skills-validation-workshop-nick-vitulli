@@ -10,8 +10,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from rag_and_search.tools import (
-    slap_ball_rag_search,
-    live_web_search,
     get_rag_tool,
     get_search_tool,
 )

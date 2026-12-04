@@ -30,14 +30,14 @@ def main():
     compare_data = json.loads(proc.stdout)
 
     # 2. Load trace datasets
-    with open(TRACES_BASELINE_FILE, "r", encoding="utf-8") as f:
+    with open(TRACES_BASELINE_FILE, encoding="utf-8") as f:
         traces_baseline = json.load(f)["eval_cases"]
-    with open(TRACES_CANDIDATE_FILE, "r", encoding="utf-8") as f:
+    with open(TRACES_CANDIDATE_FILE, encoding="utf-8") as f:
         traces_candidate = json.load(f)["eval_cases"]
 
-    with open(BASELINE_FILE, "r", encoding="utf-8") as f:
+    with open(BASELINE_FILE, encoding="utf-8") as f:
         base_raw = json.load(f)
-    with open(CANDIDATE_FILE, "r", encoding="utf-8") as f:
+    with open(CANDIDATE_FILE, encoding="utf-8") as f:
         cand_raw = json.load(f)
 
     # Extract summary metrics
@@ -151,7 +151,7 @@ def generate_rich_html(base_metrics, cand_metrics, overall_base, overall_cand, w
         delta = c - b
         delta_str = f"+{delta:.2f}" if delta > 0 else f"{delta:.2f}"
         badge_bg = "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" if delta >= 0 else "bg-rose-500/10 text-rose-400 border-rose-500/30"
-        
+
         b_pct = (b / 5.0) * 100
         c_pct = (c / 5.0) * 100
 

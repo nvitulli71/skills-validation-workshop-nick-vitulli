@@ -15,6 +15,7 @@
 """Unit tests for meal planning tools and allergen checking."""
 
 import os
+
 from app.tools import (
     check_allergen_conflicts,
     export_grocery_list,

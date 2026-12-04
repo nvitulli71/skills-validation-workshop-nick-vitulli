@@ -2,16 +2,15 @@
 
 import json
 import math
-import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 DATA_FILE = Path(__file__).parent.parent / "data" / "ads_procedures.json"
 PROCEDURES_DIR = Path(__file__).parent.parent / "data" / "procedures"
 
 
-def _tokenize(text: str) -> List[str]:
+def _tokenize(text: str) -> list[str]:
     """Tokenize and normalize text into lowercase alphanumeric words."""
     return re.findall(r"\b[a-z0-9]+\b", text.lower())
 
@@ -19,7 +18,7 @@ def _tokenize(text: str) -> List[str]:
 class SimpleBM25:
     """In-memory BM25 retrieval index for ADS procedure documents."""
 
-    def __init__(self, docs: List[Dict[str, Any]], k1: float = 1.5, b: float = 0.75):
+    def __init__(self, docs: list[dict[str, Any]], k1: float = 1.5, b: float = 0.75):
         self.docs = docs
         self.k1 = k1
         self.b = b
@@ -29,17 +28,17 @@ class SimpleBM25:
         self.avg_doc_len = sum(self.doc_lens) / self.corpus_size if self.corpus_size > 0 else 1.0
 
         # Term document frequencies
-        self.df: Dict[str, int] = {}
+        self.df: dict[str, int] = {}
         for tokens in self.doc_tokens:
             for term in set(tokens):
                 self.df[term] = self.df.get(term, 0) + 1
 
         # Precompute IDF
-        self.idf: Dict[str, float] = {}
+        self.idf: dict[str, float] = {}
         for term, freq in self.df.items():
             self.idf[term] = math.log(1.0 + (self.corpus_size - freq + 0.5) / (freq + 0.5))
 
-    def search(self, query: str, top_k: int = 4) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: int = 4) -> list[dict[str, Any]]:
         query_tokens = _tokenize(query)
         if not query_tokens:
             return self.docs[:top_k]
@@ -48,7 +47,7 @@ class SimpleBM25:
         for idx, tokens in enumerate(self.doc_tokens):
             score = 0.0
             doc_len = self.doc_lens[idx]
-            token_counts: Dict[str, int] = {}
+            token_counts: dict[str, int] = {}
             for t in tokens:
                 token_counts[t] = token_counts.get(t, 0) + 1
 
@@ -85,7 +84,7 @@ def _get_index() -> SimpleBM25:
     if _INDEX is None:
         docs = []
         if DATA_FILE.exists():
-            with open(DATA_FILE, "r", encoding="utf-8") as f:
+            with open(DATA_FILE, encoding="utf-8") as f:
                 docs = json.load(f)
         _INDEX = SimpleBM25(docs)
     return _INDEX
@@ -316,7 +315,7 @@ def generate_dispatch_order(
         JSON string containing the validated dispatch order, priority tier, and chemical safety checks.
     """
     corridor_lower = corridor_name.lower()
-    
+
     # Corridor Priority (SOP-102)
     if any(p1 in corridor_lower for p1 in ["seward", "glenn", "richardson", "anc", "airport"]):
         priority_tier = "Priority 1 (Critical Artery - 24/7 continuous plowing)"
@@ -357,8 +356,8 @@ def generate_dispatch_order(
         "prescribed_treatment": chemical_treatment,
         "chemical_safety_notes": chemical_warnings or ["Treatment complies with SOP-104 temperature matrix."],
         "operating_directives": [
-            f"Operate convoy with hazard beacons and rear warning attenuators engaged [SOP-106 §2.0].",
-            f"Adhere to mandatory 15-minute fatigue rest break every 4 hours [SOP-103 §4.0].",
+            "Operate convoy with hazard beacons and rear warning attenuators engaged [SOP-106 §2.0].",
+            "Adhere to mandatory 15-minute fatigue rest break every 4 hours [SOP-103 §4.0].",
             f"Maintain target Level of Service standard for {priority_tier} [SOP-102 §2.0]."
         ]
     }

@@ -3,7 +3,6 @@ Interactive and Automated Demonstration Runner for Slap-Ball RAG + Google Search
 """
 
 import sys
-import json
 from pathlib import Path
 
 # Add project root to sys.path

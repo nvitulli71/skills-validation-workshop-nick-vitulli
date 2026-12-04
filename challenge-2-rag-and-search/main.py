@@ -3,13 +3,11 @@ Main Entrypoint for Challenge 2: RAG and Search Multi-Agent System.
 """
 
 import sys
-import json
 from pathlib import Path
 
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from rag_and_search.agent import root_agent, rag_agent, search_agent
 from rag_and_search.tools import slap_ball_rag_search, live_web_search
 
 
@@ -40,7 +38,7 @@ def route_and_execute(query: str):
         print("[rag_agent] Calling RAG Datastore Tool...")
         res = slap_ball_rag_search(query)
         print(f"  Source: {res['source']}")
-        print(f"  Top Match:")
+        print("  Top Match:")
         for r in res.get("results", [])[:2]:
             print(f"    - [{r.get('id', 'FAQ')}]: {r.get('question')} -> {r.get('answer')}")
 

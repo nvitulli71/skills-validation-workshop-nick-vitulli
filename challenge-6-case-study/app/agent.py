@@ -3,6 +3,7 @@
 import os
 import sys
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,14 +17,14 @@ from google.adk.models import Gemini
 from google.adk.tools import google_search
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
-from mcp import StdioServerParameters
 from google.genai import types
+from mcp import StdioServerParameters
 
 from app.tools import (
     ads_rag_search,
-    verify_driver_shift_compliance,
-    get_depot_equipment_status,
     generate_dispatch_order,
+    get_depot_equipment_status,
+    verify_driver_shift_compliance,
 )
 
 MODEL = os.getenv("MODEL_NAME", "gemini-2.5-flash")

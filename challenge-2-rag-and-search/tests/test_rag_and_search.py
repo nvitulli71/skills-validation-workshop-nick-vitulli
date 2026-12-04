@@ -1,10 +1,8 @@
 """Unit and integration tests for Challenge 2 Slap-Ball RAG and Search agents."""
 
-import pytest
 from rag_and_search.tools import (
     slap_ball_rag_search,
     live_web_search,
-    _bm25_search,
     SLAP_BALL_FAQS,
 )
 from rag_and_search.agent import root_agent, rag_agent, search_agent

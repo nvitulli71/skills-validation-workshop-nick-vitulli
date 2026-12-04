@@ -13,13 +13,10 @@ Evaluates outputs with LLM-as-Judge across 4 core metrics:
 Generates a single self-contained HTML comparison report.
 """
 
-import asyncio
 import json
-import os
 import sys
-import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from dotenv import load_dotenv
 
@@ -39,13 +36,8 @@ from google.genai import Client, types
 from app.agent import (
     MODEL,
     ads_rag_search,
-    field_dispatch_agent,
-    policy_rag_agent,
-    road_status_agent,
     root_agent,
-    routing_agent,
     routing_mcp_toolset,
-    search_agent,
     weather_mcp_toolset,
 )
 
@@ -140,7 +132,7 @@ Return ONLY a valid JSON object with the following schema:
 """
 
 
-def judge_response(prompt: str, expected_guidance: str, agent_response: str, client: Client) -> Dict[str, Any]:
+def judge_response(prompt: str, expected_guidance: str, agent_response: str, client: Client) -> dict[str, Any]:
     """Invokes LLM-as-Judge to score an agent response."""
     judge_prompt = f"""EVALUATION CASE:
 Prompt: {prompt}
@@ -181,8 +173,8 @@ Evaluate the agent response according to the 4 defined metrics."""
 # 4. HTML Comparison Report Generator
 # -----------------------------------------------------------------------------
 def generate_html_report(
-    eval_dataset: Dict[str, Any],
-    results: List[Dict[str, Any]],
+    eval_dataset: dict[str, Any],
+    results: list[dict[str, Any]],
     output_path: Path
 ) -> None:
     """Generates an HTML comparison dashboard."""
@@ -313,7 +305,7 @@ def generate_html_report(
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
     """
 
-    for m_key, m_label, bar_color in metrics:
+    for m_key, m_label, _bar_color in metrics:
         s_score = simple_avgs[m_key]
         d_score = detailed_avgs[m_key]
         delta = deltas[m_key]
@@ -377,8 +369,6 @@ def generate_html_report(
         s_mean = round(sum(s_scores[m[0]]["score"] for m in metrics) / len(metrics), 2)
         d_mean = round(sum(d_scores[m[0]]["score"] for m in metrics) / len(metrics), 2)
         case_delta = round(d_mean - s_mean, 2)
-
-        badge_class = "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" if case_delta > 0 else "bg-slate-800 text-slate-400 border-slate-700"
 
         html_content += f"""
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
@@ -508,7 +498,7 @@ def generate_html_report(
 # -----------------------------------------------------------------------------
 def main():
     dataset_file = PROJECT_ROOT / "tests" / "eval" / "datasets" / "ads_eval_cases.json"
-    with open(dataset_file, "r", encoding="utf-8") as f:
+    with open(dataset_file, encoding="utf-8") as f:
         dataset = json.load(f)
 
     eval_cases = dataset["eval_cases"]

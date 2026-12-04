@@ -1,7 +1,5 @@
 import json
 import html
-import os
-import sys
 from pathlib import Path
 
 def generate_report():

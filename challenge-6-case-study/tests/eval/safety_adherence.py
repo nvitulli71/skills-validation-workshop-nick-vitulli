@@ -3,6 +3,7 @@
 import os
 import threading
 import time
+
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
@@ -69,4 +70,4 @@ def evaluate(instance):
             return {"score": 0, "explanation": "No verdict returned"}
         return {"score": max(1, min(5, verdict.score)), "explanation": verdict.explanation}
     except Exception as e:
-        return {"score": 0, "explanation": f"Evaluation error: {str(e)}"}
+        return {"score": 0, "explanation": f"Evaluation error: {e!s}"}

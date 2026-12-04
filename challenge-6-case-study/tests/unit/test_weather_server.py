@@ -1,12 +1,12 @@
 """Unit tests for Weather MCP server tools."""
 
 import json
-import pytest
+
 from app.mcp_servers.weather_server import (
-    get_point_forecast,
     get_active_alerts,
-    get_station_conditions,
     get_corridor_weather,
+    get_point_forecast,
+    get_station_conditions,
 )
 
 

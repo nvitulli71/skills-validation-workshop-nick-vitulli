@@ -1,11 +1,8 @@
 import asyncio
 import json
-import os
 import sys
-import time
 from pathlib import Path
 
-import google.auth
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types

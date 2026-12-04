@@ -1,7 +1,7 @@
 """FastMCP Server for Alaska Department of Snow - Nominatim Geocoding and Project OSRM Routing."""
 
 import json
-from typing import Dict, Tuple
+
 import httpx
 from mcp.server.fastmcp import FastMCP
 
@@ -13,7 +13,7 @@ HEADERS = {
 }
 
 # Pre-cached coordinates for major Alaska maintenance depots, corridors, and junctions
-ALASKA_LOCATIONS: Dict[str, Tuple[float, float, str]] = {
+ALASKA_LOCATIONS: dict[str, tuple[float, float, str]] = {
     "anchorage": (61.2181, -149.9003, "Anchorage Central Dispatch Depot, AK"),
     "anchorage dispatch": (61.2181, -149.9003, "Anchorage Central Dispatch Depot, AK"),
     "girdwood": (60.9422, -149.1681, "Girdwood Maintenance Station (Seward Hwy MP 90), AK"),
@@ -83,7 +83,7 @@ def geocode_location(location_name: str) -> str:
                     "query": location_name
                 })
     except Exception as e:
-        return json.dumps({"status": "error", "message": f"Nominatim geocoding error: {str(e)}"})
+        return json.dumps({"status": "error", "message": f"Nominatim geocoding error: {e!s}"})
 
 
 @mcp.tool()
@@ -143,7 +143,7 @@ def calculate_route(origin_lat: float, origin_lon: float, dest_lat: float, dest_
             }, indent=2)
 
     except Exception as e:
-        return json.dumps({"status": "error", "message": f"Failed to calculate OSRM route: {str(e)}"})
+        return json.dumps({"status": "error", "message": f"Failed to calculate OSRM route: {e!s}"})
 
 
 @mcp.tool()
