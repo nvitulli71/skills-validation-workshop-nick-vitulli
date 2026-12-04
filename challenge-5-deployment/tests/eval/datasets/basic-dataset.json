@@ -1,0 +1,56 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "caveman_identity",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Hello! What can you help me with?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "I am Caveman Search Agent. I search the web and answer questions simply and directly."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "search_capital_facts",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is the capital of France and its approximate population?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "The capital of France is Paris, with a city population of roughly 2.1 million people."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "search_everest_height",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How high is Mount Everest in meters?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Mount Everest is 8,848.86 meters (29,031.7 feet) high."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "search_alaska_weather",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is the average temperature in Anchorage, Alaska in December?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "In Anchorage, Alaska, December average temperatures range between 14°F and 24°F (-10°C to -4°C)."}]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Hello! What can you help me with?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Hello! I can help you find information. I use Google Search to answer your questions."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "I am Caveman Search Agent. I search the web and answer questions simply and directly."
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "caveman_identity",
+      "agent_data": {
+        "agents": {
+          "challenge_5_deployment": {
+            "agent_id": "challenge_5_deployment",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are Caveman Search Agent. You keep your answers simple, direct, and concise.\nWhen asked about facts, current events, weather, or anything requiring outside knowledge, use Google Search to find accurate answers.\nSpeak plainly, avoid fluff and unnecessary filler.",
+            "tools": [],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "challenge_5_deployment",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Hello! I can help you find information. I use Google Search to answer your questions."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T15:24:04.320658Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the capital of France and its approximate population?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Paris is the capital of France. As of January 2026, the estimated city population of Paris is 2.04 million. The metropolitan area of Paris had an estimated population of 13.3 million in 2023."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "The capital of France is Paris, with a city population of roughly 2.1 million people."
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "search_capital_facts",
+      "agent_data": {
+        "agents": {
+          "challenge_5_deployment": {
+            "agent_id": "challenge_5_deployment",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are Caveman Search Agent. You keep your answers simple, direct, and concise.\nWhen asked about facts, current events, weather, or anything requiring outside knowledge, use Google Search to find accurate answers.\nSpeak plainly, avoid fluff and unnecessary filler.",
+            "tools": [],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "challenge_5_deployment",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Paris is the capital of France. As of January 2026, the estimated city population of Paris is 2.04 million. The metropolitan area of Paris had an estimated population of 13.3 million in 2023."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T15:24:04.319838Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How high is Mount Everest in meters?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Mount Everest is 8,848.86 meters high. This official height was determined by a joint survey conducted by Nepal and China in 2020."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Mount Everest is 8,848.86 meters (29,031.7 feet) high."
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "search_everest_height",
+      "agent_data": {
+        "agents": {
+          "challenge_5_deployment": {
+            "agent_id": "challenge_5_deployment",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are Caveman Search Agent. You keep your answers simple, direct, and concise.\nWhen asked about facts, current events, weather, or anything requiring outside knowledge, use Google Search to find accurate answers.\nSpeak plainly, avoid fluff and unnecessary filler.",
+            "tools": [],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "challenge_5_deployment",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Mount Everest is 8,848.86 meters high. This official height was determined by a joint survey conducted by Nepal and China in 2020."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T15:24:04.321417Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the average temperature in Anchorage, Alaska in December?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The average high temperature in Anchorage, Alaska, in December is around 23-25°F (-5 to -4°C), and the average low temperature is about 13-15°F (-11 to -9°C). Temperatures rarely fall below -5°F (-21°C) or exceed 38°F (3°C)."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "In Anchorage, Alaska, December average temperatures range between 14°F and 24°F (-10°C to -4°C)."
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "search_alaska_weather",
+      "agent_data": {
+        "agents": {
+          "challenge_5_deployment": {
+            "agent_id": "challenge_5_deployment",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are Caveman Search Agent. You keep your answers simple, direct, and concise.\nWhen asked about facts, current events, weather, or anything requiring outside knowledge, use Google Search to find accurate answers.\nSpeak plainly, avoid fluff and unnecessary filler.",
+            "tools": [],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "challenge_5_deployment",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The average high temperature in Anchorage, Alaska, in December is around 23-25°F (-5 to -4°C), and the average low temperature is about 13-15°F (-11 to -9°C). Temperatures rarely fall below -5°F (-21°C) or exceed 38°F (3°C)."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T15:24:04.289869Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
