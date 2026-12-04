@@ -27,7 +27,7 @@ from .tools import (
     save_meal_plan,
 )
 
-MODEL = os.environ.get("MODEL_NAME", "gemini-3.8-flash")
+MODEL = os.environ.get("MODEL_NAME", "gemini-2.5-flash")
 
 # ---------------------------------------------------------------------------
 # 1. Research Agent: Researches the user request & drafts suitable recipes
