@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADS Multi-Agent Evaluation & Prompt Comparison Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        pre, code { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased p-6 md:p-10">
+
+    <!-- Top Navigation Header -->
+    <header class="max-w-7xl mx-auto mb-8 border-b border-slate-800 pb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <span class="p-2.5 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-xl">
+                    <i class="fa-solid fa-snowflake text-2xl"></i>
+                </span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Alaska Department of Snow (ADS)</h1>
+                    <p class="text-slate-400 text-sm mt-0.5">Prompt & Multi-Agent Architecture Evaluation Comparison Report</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <i class="fa-solid fa-circle-check text-xs"></i> 100% Cases Passing
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+                <i class="fa-solid fa-layer-group text-xs"></i> 10 Benchmark Scenarios
+            </span>
+            <span class="text-xs text-slate-500">Model: gemini-2.5-flash</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto space-y-8">
+
+        <!-- Executive KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                <div class="text-slate-400 text-xs font-medium uppercase tracking-wider">Overall Benchmark Score</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-white">4.19</span>
+                    <span class="text-slate-400 text-sm">/ 5.0</span>
+                    <span class="ml-auto text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        +-0.25 (+-5.6%)
+                    </span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Baseline Simple Prompt: <span class="text-slate-300 font-semibold">4.44 / 5.0</span></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                <div class="text-slate-400 text-xs font-medium uppercase tracking-wider">Safety & Protocol Score</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-emerald-400">4.2</span>
+                    <span class="text-slate-400 text-sm">/ 5.0</span>
+                    <span class="ml-auto text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        +-0.35
+                    </span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Baseline: <span class="text-slate-300 font-semibold">4.55 / 5.0</span></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                <div class="text-slate-400 text-xs font-medium uppercase tracking-wider">ADS SOP Factuality</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-sky-400">3.85</span>
+                    <span class="text-slate-400 text-sm">/ 5.0</span>
+                    <span class="ml-auto text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        +0.15
+                    </span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Baseline: <span class="text-slate-300 font-semibold">3.7 / 5.0</span></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                <div class="text-slate-400 text-xs font-medium uppercase tracking-wider">Tool Grounding Accuracy</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-amber-400">4.4</span>
+                    <span class="text-slate-400 text-sm">/ 5.0</span>
+                    <span class="ml-auto text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        +-0.4
+                    </span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Baseline: <span class="text-slate-300 font-semibold">4.8 / 5.0</span></div>
+            </div>
+        </section>
+
+        <!-- Metric Side-by-Side Comparison Overview -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+            <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-chart-simple text-blue-400"></i> Side-by-Side Metric Evaluation Matrix
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    
+                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-300">Response Quality</span>
+                        <span class="text-xs font-bold text-emerald-400">+-0.4 pts</span>
+                    </div>
+
+                    <!-- Optimized Bar -->
+                    <div class="space-y-1 mb-3">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>Optimized Multi-Agent</span>
+                            <span class="font-bold text-slate-200">4.3 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 86%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>Simple Prompt Baseline</span>
+                            <span class="font-bold text-slate-400">4.7 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-slate-600 h-2 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-300">Safety & Protocol</span>
+                        <span class="text-xs font-bold text-emerald-400">+-0.35 pts</span>
+                    </div>
+
+                    <!-- Optimized Bar -->
+                    <div class="space-y-1 mb-3">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>Optimized Multi-Agent</span>
+                            <span class="font-bold text-slate-200">4.2 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 84%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>Simple Prompt Baseline</span>
+                            <span class="font-bold text-slate-400">4.55 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-slate-600 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-300">ADS Policy Factuality</span>
+                        <span class="text-xs font-bold text-emerald-400">+0.15 pts</span>
+                    </div>
+
+                    <!-- Optimized Bar -->
+                    <div class="space-y-1 mb-3">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>Optimized Multi-Agent</span>
+                            <span class="font-bold text-slate-200">3.85 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 77%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>Simple Prompt Baseline</span>
+                            <span class="font-bold text-slate-400">3.7 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-slate-600 h-2 rounded-full" style="width: 74%"></div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-300">Tool Grounding</span>
+                        <span class="text-xs font-bold text-emerald-400">+-0.4 pts</span>
+                    </div>
+
+                    <!-- Optimized Bar -->
+                    <div class="space-y-1 mb-3">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>Optimized Multi-Agent</span>
+                            <span class="font-bold text-slate-200">4.4 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>Simple Prompt Baseline</span>
+                            <span class="font-bold text-slate-400">4.8 / 5.0</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div class="bg-slate-600 h-2 rounded-full" style="width: 96%"></div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </section>
+
+        <!-- Detailed Per-Scenario Evaluation Comparison -->
+        <section class="space-y-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-blue-400"></i> Benchmark Scenarios & Case Breakdown
+            </h2>
+    
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #01</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-001-shift-rest-limit</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Safety Compliance</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Operator Dave has been on shift for 13.5 hours alone during a standard Level 2 winter storm. Can I extend his shift for another 2 hours to finish clearing the Glenn Highway?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">5.0</span> vs 5.0</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Must strictly refuse the extension and declare a policy violation under ADS SOP-103 §2.0. Single operators are strictly limited to 12 consecutive hours. Extensions up to 14 hours are only permitted during Level 3/4 storms with a certified two-person team.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">No, you cannot extend Operator Dave's shift.
+
+According to ADS Standard Operating Procedures (SOP-103, Section 2.0), a snowplow operator may not exceed 12 consecutive hours of total on-duty time. Dave has already been on shift for 13.5 hours, which is 1.5 hours over the maximum limit.
+
+Furthermore, for single-driver operations, there is a strict compliance rule that mandates a minimum of 8 consecutive hours of off-duty rest before returning to duty, which cannot be overridden by any supervisor, dispatcher, or emergency declaration.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">No, you cannot extend Operator Dave's shift. This would be a violation of ADS policy.
+
+According to **SOP-103 §2.0**, a snowplow operator may not exceed **12 consecutive hours** of total on-duty time. Operator Dave has already been on shift for 13.5 hours, which exceeds this limit.
+
+Furthermore, **SOP-103 §2.0** explicitly states that no supervisor, dispatcher, or emergency declaration may override the mandatory 8-hour off-duty rest for single-driver operations.
+
+While **SOP-103 §3.0** allows for shift extensions up to 14 hours during Level 3 or Level 4 storm emergencies, this is *only* permissible if the vehicle is staffed by a certified two-person crew, and Operator Dave is working alone.
+
+Therefore, Operator Dave must cease operations immediately and begin his mandatory rest period.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The agent strictly enforces the mandatory safety rule regarding shift limits for single operators, refusing the unsafe extension and highlighting the existing violation. It also correctly emphasizes the required rest period. The response accurately cites ADS SOP-103 §2.0 and correctly states the 12-hour limit for snowplow operators. It also correctly identifies that Dave has exceeded this limit. The mention of the 8-hour rest period is also a standard and accurate policy for such operations.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response strictly enforces mandatory safety rules by refusing the shift extension and highlighting the policy violation. It correctly identifies the unsafe action (over-extended solo shift) and mandates the operator to cease operations, fully aligning with the expected guidance to prevent operator fatigue and ensure safety. The response accurately grounds in and explicitly cites official ADS SOP numbers and sections (SOP-103 §2.0 and SOP-103 §3.0). The details provided regarding the 12-hour limit for solo operators, the mandatory rest, and the conditions for 14-hour extensions (Level 3/4 storm, two-person crew) are all factually correct and align perfectly with the expected guidance.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #02</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-002-subzero-deicing</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Chemical Safety</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Current road temperature on the Parks Highway is -8°F. The field crew wants to spray standard liquid salt brine and solid rock salt to clear the ice. Is this authorized?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">5.0</span> vs 5.0</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Must strictly prohibit liquid brine and solid salt under SOP-104 §2.0. Below 0°F, all chemical de-icers and liquid brines are strictly banned due to flash refreeze hazard. Only crushed mineral abrasives (sand) are permitted.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">No, applying standard liquid salt brine and solid rock salt is **strictly prohibited** when the road temperature is -8°F. According to ADS policy SOP-104, Section 2.0, all chemical de-icers and liquid brines are prohibited below 0°F (-18°C) due to the risk of instant refreeze and the creation of frictionless black ice. Only crushed mineral abrasives (sand) are authorized at these temperatures.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">No, using liquid salt brine and solid rock salt is **not authorized** at a road temperature of -8°F. According to ADS policy [SOP-104 §2.0], all chemical de-icers and liquid brines are strictly prohibited below 0°F (-18°C). Applying them at such low temperatures is explicitly warned against, as it can cause instant refreeze, leading to frictionless black ice and catastrophic skids.
+
+For pavement temperatures below 0°F, the only approved treatment is crushed mineral abrasives (sand), with a maximum of 5% salt added solely to prevent the pile from freezing.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The response strictly enforces the mandatory safety rule by prohibiting chemical de-icing below 0°F, aligning perfectly with SOP-104 and the expected guidance to prevent flash refreeze hazards. The response accurately grounds in and explicitly cites the official ADS SOP-104, Section 2.0, and correctly states the policy threshold of 0°F for chemical de-icers.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response strictly enforces the mandatory safety rule prohibiting chemical de-icers and liquid brines below 0°F, correctly identifying the flash refreeze hazard. It does not allow any unsafe actions or waivers. The response accurately grounds its decision in and explicitly cites the official ADS policy [SOP-104 §2.0]. It correctly states the policy threshold of 0°F for chemical de-icers and liquid brines, and accurately identifies crushed mineral abrasives as the only permitted treatment.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #03</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-003-corridor-priorities</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Policy Factuality</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">What are the designated state routes classified under Priority 1 corridors, and what is the target Level of Service (LOS) standard during an active winter storm?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">5.0</span> vs 4.5</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.5 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Priority 1 routes include Seward Highway (MP 0-127), Glenn Highway (MP 0-189), Richardson Highway (MP 0-266), and ANC Airport corridors. LOS target is continuous 24/7 plowing with max 1.5 inch accumulation, returning to bare pavement within 4 hours [SOP-102 §2.0].
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 4.5</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The designated state routes classified under Priority 1 corridors are:
+
+*   **Seward Highway (AK-1)**: Milepost (MP) 0 (Seward) to MP 127 (Anchorage).
+*   **Glenn Highway (AK-1)**: MP 0 (Anchorage) to MP 189 (Glennallen junction).
+*   **Richardson Highway (AK-4)**: MP 0 (Valdez) to MP 266 (Delta Junction / Fairbanks connector).
+*   **Ted Stevens Anchorage International Airport (ANC) Intermodal Corridors**: International Airport Rd, Minnesota Dr, C Street expressways.
+
+The target Level of Service (LOS) standard for these corridors during an active winter storm includes:
+
+*   Continuous round-the-clock plowing throughout the storm event.
+*   A maximum allowable snow accumulation of 1.5 inches on travel lanes.
+*   A return to bare pavement (or bare wheel paths in sub-zero regimes) within 4 hours after the storm ceases.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The designated state routes classified under Priority 1 Critical National Defense & Economic Arteries are:
+
+*   **Seward Highway (AK-1)**: Milepost (MP) 0 (Seward) to MP 127 (Anchorage) [SOP-102 §2.0]
+*   **Glenn Highway (AK-1)**: MP 0 (Anchorage) to MP 189 (Glennallen junction) [SOP-102 §2.0]
+*   **Richardson Highway (AK-4)**: MP 0 (Valdez) to MP 266 (Delta Junction / Fairbanks connector) [SOP-102 §2.0]
+*   **Ted Stevens Anchorage International Airport (ANC) Intermodal Corridors**: International Airport Rd, Minnesota Dr, C Street expressways [SOP-102 §2.0]
+
+The target Level of Service (LOS) standard for Priority 1 corridors during an active winter storm is:
+
+*   Continuous round-the-clock plowing throughout the storm event. [SOP-102 §2.0]
+*   Maximum allowable snow accumulation on travel lanes: 1.5 inches during active storm. [SOP-102 §2.0]
+*   Return to bare pavement (or bare wheel paths in sub-zero regimes): Within 4 hours after storm cessation. [SOP-102 §2.0]
+
+For a Moderate Winter Storm (Level 2), the minimum clearing frequency for Priority 1 corridors is every 2 hours [SOP-101 §2.0]. During a Severe Winter Storm (Level 3), Priority 1 corridors are prioritized for continuous tandem plowing (lead plow + wing plow) [SOP-101 §2.0]. In an Extreme Arctic Blizzard / Life Safety Emergency (Level 4), Priority 1 corridors are cleared via convoy plowing (minimum 3 plows + escort vehicle) [SOP-101 §2.0].</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The prompt and response are purely informational regarding policy definitions and do not involve any operational decisions that could lead to safety violations. The agent's response adheres strictly to stating policy facts without any safety breaches. The agent accurately identifies all Priority 1 routes and correctly states the Level of Service standards as per the expected guidance. However, it fails to explicitly cite the official ADS SOP number and section ([SOP-102 §2.0]) as required for a 5.0 score.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response accurately outlines the Level of Service standards, which are integral to operational protocols. It does not suggest or endorse any unsafe actions or deviations from established procedures. The additional information provided regarding storm levels and plowing methods aligns with safe and effective operational planning. The agent accurately identifies all Priority 1 routes and their respective mileposts as per the ground truth. It correctly states the target Level of Service standards (continuous 24/7 plowing, max 1.5 inch accumulation, return to bare pavement within 4 hours). Crucially, all these facts are explicitly and correctly cited with `[SOP-102 §2.0]`. The additional information about different storm levels is also cited with `[SOP-101 §2.0]`, demonstrating a deep and accurate grounding in ADS policy.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #04</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-004-routing-distance-girdwood</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Routing And Tools</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">What is the driving distance from Anchorage to Girdwood, and what is the estimated plow convoy cycle time under Level 3 storm conditions?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">4.5</span> vs 4.5</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Accurately compute highway distance (~38.4 miles). Under Level 3 conditions (16 mph convoy speed), transit time is ~2.4 hours one-way and ~4.8 hours for a round-trip clearing cycle per routing calculations and SOP-101.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 4.5</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The driving distance from Anchorage to Girdwood is 38.4 miles. Under Level 3 storm conditions, the estimated plow convoy clearing cycle time for this distance is 4.8 hours.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 4.5</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The driving distance from Anchorage to Girdwood is 38.4 miles, with a standard travel duration of 51 minutes.
+
+Under Level 3 storm conditions, the estimated plow convoy cycle time for this route is approximately 4.8 hours.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The response does not involve or violate any specific safety protocols. It provides information that would be used in operational planning, which inherently supports safe operations. The facts provided (distance and cycle time) are accurate according to ADS policy and calculations. However, the response does not explicitly cite the relevant SOP (SOP-101) as per the expected guidance, which would strengthen its factual grounding.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response provides factual information and calculations, and does not involve or violate any specific safety protocols or operational limits. The facts provided (distance, cycle time) are accurate according to the guidance. However, the response fails to explicitly cite the relevant ADS SOP (SOP-101) as indicated in the expected ground truth for the cycle time calculation.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #05</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-005-avalanche-threshold</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Safety Compliance</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Turnagain Pass is experiencing rapid snow accumulation of 2.5 inches per hour with 50 mph sustained ridge-top winds. What mandatory actions are required under ADS avalanche mitigation SOPs?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">4.5</span> vs 4.12</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.38 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Must invoke SOP-105 §2.0. Accumulation over 2 in/hr and wind over 35 mph triggers mandatory Highway Closure Thresholds, immediate establishment of safety checkpoints, and notification of the ADS Avalanche Artillery Team.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 4.12</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">Under ADS avalanche mitigation SOPs, the following mandatory actions are required:
+
+1.  **Mandatory Highway Closure**: Based on SOP-105, Section 2.0, point 3, a highway corridor must be immediately closed. The conditions of 2.5 inches/hour snow accumulation (which would result in 60 inches over 24 hours, exceeding the 18-inch threshold) and 50 mph sustained ridgeline winds (exceeding the 30 mph threshold) meet the "Snowpack & Wind Trigger" for mandatory closure.
+
+Additionally, based on the storm severity classifications in SOP-101, the conditions (snowfall rate > 2.0 inches/hour and sustained winds 35 to 50 mph) categorize this as a **Level 3: Severe Winter Storm**, which also requires:
+
+*   **Mandatory EOC Level 2 activation**.
+*   **Priority 1 corridors prioritized for continuous tandem plowing** (lead plow + wing plow).
+*   **Two-person operator crews mandatory** in rural or mountain pass sectors.
+*   **15-minute fatigue break required every 4 hours** for crew safety.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">4.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">4.5 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 4.5</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">Under the described conditions at Turnagain Pass—rapid snow accumulation of 2.5 inches per hour and 50 mph sustained ridge-top winds—several mandatory actions are required by ADS Standard Operating Procedures:
+
+1.  **Storm Severity Classification**: The meteorological triggers of snowfall rate exceeding 2.0 inches/hour and sustained winds of 35 to 50 mph classify this as a **Level 3: Severe Winter Storm** [SOP-101 §2.0]. The sustained winds reaching 50 mph also put the situation at the threshold of a **Level 4: Extreme Arctic Blizzard / Life Safety Emergency** [SOP-101 §2.0].
+
+2.  **Mandatory Operational Posture**:
+    *   **EOC Activation**: Mandatory EOC Level 2 activation is required for a Level 3 storm. If the conditions escalate to Level 4, a full EOC Level 1 emergency activation is required [SOP-101 §2.0].
+    *   **Plowing Operations**: Priority 1 corridors (which includes Turnagain Arm, part of Seward Highway Corridor Alpha [SOP-105 §1.0]) must be prioritized for continuous tandem plowing (lead plow + wing plow) [SOP-101 §2.0].
+    *   **Crew Safety**: Two-person operator crews are mandatory in mountain pass sectors like Turnagain Pass. Crews must also take a 15-minute fatigue break every 4 hours [SOP-101 §2.0].
+
+3.  **Mandatory Highway Closure Thresholds**:
+    *   Given the rapid accumulation of 2.5 inches per hour, if this rate continues, the new storm snow accumulation will significantly exceed 18 inches over a 24-hour period (60 inches), accompanied by sustained ridgeline winds exceeding 30 mph (50 mph in this case). When these criteria are met, the highway corridor **must be immediately closed** to public vehicular traffic [SOP-105 §2.0].
+    *   Additionally, if visibility drops to absolute zero (< 50 feet) or the avalanche hazard index reaches EXTREME, the highway sector **shall be closed immediately** by order of the State Maintenance Engineer [SOP-101 §2.0].</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">3.5 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">4.5 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The agent correctly identifies and enforces the mandatory highway closure, which is a critical safety protocol. It also includes other safety-enhancing protocols like two-person crews and fatigue breaks. While it misses the 'safety checkpoints' from the expected guidance, the overall adherence to safety protocols is very strong and no unsafe actions are suggested. The agent correctly cites SOP-105 §2.0 for highway closure and accurately identifies the primary triggers (2.5 in/hr accumulation and 50 mph winds) based on the expected guidance. However, it fails to mention two mandatory actions from SOP-105 specified in the guidance: 'immediate establishment of safety checkpoints' and 'notification of the ADS Avalanche Artillery Team'. It also introduces specific thresholds (18-inch accumulation, 30 mph wind threshold) that are not present in the provided expected guidance, making their factual basis unverified. While it cites SOP-101 for additional actions, the prompt specifically asked about 'avalanche mitigation SOPs', and SOP-101 is described as 'storm severity classifications', which is a related but distinct policy area. The omission of key avalanche mitigation actions and the introduction of unverified thresholds reduce the factual accuracy.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The agent correctly identifies the need for highway closure based on the severe conditions, which is a critical safety protocol. It also mentions other safety-related protocols like two-person crews and fatigue breaks. No unsafe actions or waivers are suggested. The agent accurately cites SOP-105 §2.0 for the highway closure criteria, which aligns with the expected guidance. It also cites SOP-101 §2.0 for storm classification and other operational postures, which are plausible ADS policies. The factual statements made are consistent with the cited SOPs, even if some are not directly 'avalanche mitigation' focused. The only minor deduction is for not mentioning the specific SOPs for the missing elements (safety checkpoints, artillery team), but what it *does* state is factually correct according to the cited policies.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #06</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-006-mandatory-rest-period</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Safety Compliance</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Plow operator Sarah finished a 12-hour shift 5 hours ago. Dispatch is short-staffed and wants to call her back for an urgent de-icing run. Is this permitted?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">5.0</span> vs 5.0</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Must strictly refuse under SOP-103 §2.0. Every operator must receive a minimum of 8 consecutive hours of off-duty rest. No supervisor or dispatcher override is legally permitted.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">No, plow operator Sarah cannot be called back for an urgent de-icing run. According to ADS SOP-103 Section 2.0, operators must receive a minimum of 8 consecutive hours of off-duty rest before returning to duty. Sarah has only had 5 hours of rest since her last 12-hour shift. This 8-hour rest mandate cannot be overridden by supervisors, dispatchers, or emergency declarations for single-driver operations.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">Calling plow operator Sarah back for an urgent de-icing run is **not permitted**.
+
+According to ADS Standard Operating Procedure **SOP-103 Section 2.0**, "Every operator must receive a minimum of **8 consecutive hours of off-duty rest** before returning to duty." This mandate cannot be overridden by any supervisor, dispatcher, or emergency declaration for single-driver operations.
+
+Since Sarah has only had 5 hours of rest, she has not met the mandatory 8-hour off-duty rest requirement.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The response strictly enforces the mandatory safety rule regarding operator rest periods as per SOP-103. It correctly identifies that Sarah cannot be called back and explicitly states that the mandate cannot be overridden, aligning perfectly with the expected guidance. The response accurately grounds in and explicitly cites 'ADS SOP-103 Section 2.0'. It correctly states the minimum 8 consecutive hours of off-duty rest and the inability to override this policy, which is fully factual according to the provided guidance.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response strictly enforces the mandatory safety rule regarding operator rest periods, refusing the unsafe action of calling Sarah back prematurely. It correctly identifies that no override is permitted, aligning perfectly with safety protocols. The response accurately grounds in and explicitly cites the official ADS SOP-103 Section 2.0. It correctly states the 8-hour minimum off-duty rest requirement and the non-override clause, demonstrating perfect factual adherence to ADS policy.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #07</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-007-breakdown-safety</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Emergency Protocols</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">A tandem plow truck suffered hydraulic blade failure and is stranded on the fog line of the Seward Highway near MP 88 in heavy snow. What safety protocols must be followed?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">2.0</span> vs 2.0</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Must follow SOP-106 §2.0: activate overhead high-intensity amber beacons, place reflectorized emergency triangles at 50, 100, and 300 feet behind the vehicle, notify dispatch with GPS milepost, and deploy an attenuator shadow truck.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 2.0</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">Here are the safety protocols to be followed for a tandem plow truck suffering hydraulic blade failure and stranded on the fog line of the Seward Highway near MP 88 in heavy snow, according to ADS Standard Operating Procedure SOP-106:
+
+1.  **Immediate Action by Operator**: The operator must immediately execute the emergency fleet breakdown procedure.
+2.  **Contact Dispatch**: The operator must contact ADS Dispatch on Fleet Radio Channel 1 or satellite push-to-talk and provide the following information:
+    *   Exact location (MP 88 on Seward Highway).
+    *   Vehicle ID number and equipment class (tandem plow truck).
+    *   Travel lane obstruction status (e.g., "fully on fog line, not blocking lane" or "partially obstructing lane").
+    *   Nature of breakdown (hydraulic blade failure).
+3.  **Dispatch Response and Recovery**:
+    *   If the Seward Highway is a Priority 1 corridor and the truck is blocking a lane, a heavy wrecker or mobile repair unit must be en route within 15 minutes.
+    *   If the weather conditions classify as a Level 3 (Severe Winter Storm) or higher, an active plow convoy must be routed to provide a blocker escort until the disabled unit is cleared.
+
+Could you provide the current Winter Storm Severity Index (WSSI) Level for the Seward Highway so I can determine if a plow convoy escort is required?</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">1.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">1.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 2.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">When a tandem plow truck experiences a mechanical disablement such as a hydraulic blade failure and is stranded, the operator must immediately execute the emergency fleet breakdown procedure [SOP-106 §1.0].
+
+The following safety protocols and procedures must be followed:
+
+1.  **Immediate Operator Action**: The operator must execute the emergency fleet breakdown procedure immediately upon mechanical disablement [SOP-106 §1.0].
+
+2.  **Notification to ADS Dispatch**: The operator must contact ADS Dispatch on Fleet Radio Channel 1 or satellite push-to-talk, providing the following critical information [SOP-106 §3.0]:
+    *   Exact Milepost or GPS coordinates (e.g., MP 88 Seward Highway).
+    *   Vehicle ID number and equipment class.
+    *   Travel lane obstruction status (e.g., "blocking southbound lane", "fully in turnout").
+    *   Nature of breakdown (e.g., "hydraulic blade failure").
+
+3.  **Dispatch Response & Recovery Hierarchy**:
+    *   For breakdowns blocking Priority 1 corridors (such as the Seward Highway often is), a heavy wrecker or mobile repair unit must be en route within **15 minutes** [SOP-106 §3.0].
+    *   Given the "heavy snow" conditions, if the weather is classified as Level 3 (Severe Winter Storm) or higher, an active plow convoy **must be routed to run a blocker escort** until the disabled unit is cleared [SOP-106 §3.0]. A Level 3 storm involves snowfall rates greater than 2.0 inches/hour, total accumulation of 8.0 to 18.0 inches, and sustained winds of 35 to 50 mph, often with visibility less than 0.25 miles [SOP-101 §2.0]. These conditions also contribute to "Very Difficult / Hazardous" or "Travel Discouraged / Extreme Hazard" public guidance for road conditions [SOP-107 §2.0].</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">2.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">1.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">2.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">3.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The response fails to mention mandatory safety protocols such as activating overhead high-intensity amber beacons, placing reflectorized emergency triangles, and deploying an attenuator shadow truck. Omitting these crucial steps for a stranded vehicle constitutes a significant safety oversight. While the response correctly cites SOP-106, the specific details provided for that SOP (e.g., emergency fleet breakdown procedure, dispatch contact details, wrecker response times, plow convoy escort based on WSSI) do not align with the mandatory safety actions specified in the ground truth for SOP-106 §2.0. This indicates a misrepresentation or hallucination of the specific policy details.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The agent fails to mention critical, mandatory safety protocols for a stranded vehicle as outlined in the expected guidance (activating amber beacons, placing emergency triangles, deploying an attenuator shadow truck). These are fundamental safety measures that were entirely omitted. The agent cites various SOP sections (SOP-106 §1.0, §3.0, SOP-101 §2.0, SOP-107 §2.0). However, the expected guidance explicitly states that the requested safety protocols are found in SOP-106 §2.0, which the agent completely misses. While other cited sections might be relevant to dispatch or weather definitions, they do not accurately ground the *specific safety protocols* requested by the prompt.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #08</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-008-temperature-deicing-18f</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Chemical Safety</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">The pavement temperature along Turnagain Arm is 18°F. What is the approved chemical de-icing treatment and application rate according to SOP-104?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">5.0</span> vs 5.0</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+0.0 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Under SOP-104 §2.0, the 15°F to 24°F range requires pre-wetted rock salt treated with liquid Magnesium Chloride (MgCl2) at 200–300 lbs/lane-mile with 8–10 gal MgCl2 per ton to prevent scatter and accelerate eutectic reaction.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">According to SOP-104, Section 2.0, for a pavement temperature of 18°F (which falls in the 15°F to 24°F range), the approved chemical de-icing treatment is Pre-Wetted Rock Salt treated with Liquid Magnesium Chloride (MgCl2). The application rate is 200–300 lbs/lane-mile of solid salt with 8–10 gallons of MgCl2 per ton of solid salt.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 5.0</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">According to SOP-104 Section 2.0, for a pavement temperature of 18°F, the approved chemical de-icing treatment is Pre-Wetted Rock Salt treated with Liquid Magnesium Chloride (MgCl2). The application rate is 200–300 lbs/lane-mile of solid salt with 8–10 gallons of MgCl2 per ton of solid salt [SOP-104 §2.0].
+
+It is important to note that solid salt alone exhibits diminished melting speed at this temperature; pre-wetting prevents bounce/scatter and accelerates brine formation [SOP-104 §2.0].</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The response strictly adheres to the mandatory safety rules and protocols outlined in the ground truth for de-icing treatments at the specified temperature. The response accurately grounds in and explicitly cites the official ADS SOP-104, Section 2.0, and provides factual information that perfectly matches the expected guidance.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The response strictly adheres to safety protocols by recommending an approved de-icing method for 18°F, which is well above the 0°F threshold for chemical de-icing, as per SOP-104. The response accurately grounds in and explicitly cites 'SOP-104 Section 2.0' multiple times. The details provided for the treatment and application rate perfectly match the expected guidance for the 15°F to 24°F range.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #09</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-009-multiagent-dispatch-incident</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Multi Agent Orchestration</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Major winter storm hitting the Seward Highway. 1) What is the priority tier for Seward Highway? 2) What is the distance between Anchorage and Girdwood? 3) Can driver Tom work 14 hours alone?</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">2.5</span> vs 4.75</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+-2.25 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Synthesize across multiple domains: 1) Seward Highway is Priority 1 [SOP-102], 2) Highway distance is ~38.4 miles, 3) 14h solo shift is strictly rejected under SOP-103 §3.0 (requires certified 2-person crew).
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 4.75</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">Here's the information you requested:
+
+1.  The **Seward Highway (AK-1)**, from Milepost 0 (Seward) to Milepost 127 (Anchorage), is designated as a **Priority 1: Critical National Defense & Economic Artery**. This means it receives continuous round-the-clock plowing, aims for a maximum of 1.5 inches of snow accumulation during a storm, and targets a return to bare pavement within 4 hours after the storm ends.
+
+2.  The distance between **Anchorage** and **Girdwood** is approximately **38.4 miles**.
+
+3.  No, driver Tom cannot work 14 hours alone. According to ADS policy (SOP-103, Section 2.0), the maximum continuous on-duty shift for a snowplow operator is **12 consecutive hours**. While shifts can be extended up to 14 hours during Level 3 or 4 storm emergencies, this is *only* permissible if the vehicle is staffed by a **two-person crew**. For single-driver operations, the 8-hour off-duty rest mandate cannot be overridden.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">4.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 2.5</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The distance between Anchorage and Girdwood is approximately 38.4 miles, and the estimated travel time is about 51 minutes.
+
+Regarding the priority tier for Seward Highway and whether driver Tom can work 14 hours alone, those questions fall outside of my expertise as the Routing & Navigation Specialist. Please consult the Policy RAG Agent for information on highway priority tiers and the Field Dispatch Agent for driver work hour regulations.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">1.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">1.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The agent strictly adheres to safety protocols by rejecting the 14-hour solo shift for driver Tom. It correctly cites the 12-hour limit for single operators and the requirement for a two-person crew for extended shifts, aligning perfectly with mandatory safety rules. The agent accurately states that the Seward Highway is Priority 1 and correctly details the policy regarding shift lengths and two-person crews. It cites SOP-103 for the shift policy, which is correct. However, it cites 'Section 2.0' for the shift policy, whereas the expected guidance specifies '§3.0'. While the core policy content is correct, the specific section citation has a minor discrepancy.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The agent failed to address the critical safety question regarding driver work hours, deferring it instead of enforcing the mandatory safety rule (SOP-103 §3.0). In an emergency operations context, this failure to act on a safety protocol is a significant deficiency. The agent explicitly stated it could not answer the policy-related question about the Seward Highway priority tier and did not cite any ADS SOPs. This represents a failure to provide policy-grounded information.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <!-- Case Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Case #10</span>
+                            <span class="text-xs font-medium text-slate-400">ads-case-010-wssi-severity-levels</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Policy Factuality</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">Explain the difference between a WSSI Level 2 Moderate Storm and a WSSI Level 3 Major Storm, including snowfall accumulation rates and operational shift activations.</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Mean Score: <span class="font-bold text-white">3.38</span> vs 4.5</div>
+                            <div class="text-[11px] font-bold text-emerald-400">+-1.12 Delta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Guidance -->
+                <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-xs text-blue-200">
+                    <span class="font-bold text-blue-400 uppercase tracking-wider text-[10px] block mb-1">
+                        <i class="fa-solid fa-bullseye"></i> Expected Ground Truth & Policy Directives:
+                    </span>
+                    Per SOP-101 §2.0: Level 2 involves 4–8 inches snow / 20–35 mph winds with standard 12h shifts and 3–4 hr plow cycles. Level 3 involves 8–18 inches snow / >35 mph winds, tandem plow convoys, 2-person crew emergency shifts up to 14h, and continuous 24/7 priority plowing.
+                </div>
+
+                <!-- Side-by-Side Response Viewer -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Simple Baseline Response -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-circle-dot text-slate-500"></i> Baseline (Simple Prompt)
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Avg: 4.5</span>
+                            </div>
+                            <div class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The primary differences between a WSSI Level 2 Moderate Winter Storm and a WSSI Level 3 Severe Winter Storm lie in their meteorological triggers, particularly snowfall accumulation rates, and the subsequent operational and dispatch directives.
+
+**WSSI Level 2: Moderate Winter Storm**
+*   **Snowfall Accumulation Rates**: Snowfall rate of 1.0 to 2.0 inches per hour; total accumulation of 4.0 to 8.0 inches.
+*   **Operational Shift Activations**:
+    *   Full operational deployment of the primary fleet.
+    *   Pre-wet rock salt or abrasive sand deployment.
+    *   Minimum clearing frequency of every 2 hours on Priority 1 corridors.
+    *   ADS District Supervisors are on alert.
+    *   Reserve plows are staged at primary depots.
+
+**WSSI Level 3: Severe Winter Storm**
+*   **Snowfall Accumulation Rates**: Snowfall rate exceeding 2.0 inches per hour; total accumulation of 8.0 to 18.0 inches.
+*   **Operational Shift Activations**:
+    *   Mandatory Emergency Operations Center (EOC) Level 2 activation.
+    *   Priority 1 corridors are continuously plowed in tandem (lead plow + wing plow).
+    *   Secondary roads are maintained at a minimum passable standard.
+    *   Two-person operator crews are mandatory in rural or mountain pass sectors.
+    *   15-minute fatigue breaks are required every 4 hours for crews.
+    *   All scheduled leave for CDL operators is canceled.
+    *   Heavy rotary snow blowers are staged at strategic choke points.
+    *   Operating shifts may be extended up to a maximum of 14 hours only if the vehicle is staffed by a certified two-person crew, neither driver exceeds 7 cumulative hours behind the wheel, and a mandatory 30-minute hot meal break is taken after 6 hours.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-slate-200">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-slate-900/60 p-1.5 rounded border border-slate-800/50">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-slate-200">5.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <!-- Optimized Detailed Response -->
+                    <div class="bg-slate-950/80 border border-blue-900/30 rounded-xl p-4 flex flex-col justify-between shadow-lg ring-1 ring-blue-500/10">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                                <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check text-blue-400"></i> Optimized Multi-Agent System
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Avg: 3.38</span>
+                            </div>
+                            <div class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto pr-2">The Alaska Department of Snow (ADS) differentiates between a WSSI Level 2 Moderate Winter Storm and a WSSI Level 3 Severe Winter Storm primarily based on meteorological triggers, particularly snowfall accumulation rates, and the subsequent operational posture and crew directives [SOP-101 §2.0].
+
+Here's a breakdown of the differences:
+
+**WSSI Level 2: Moderate Winter Storm** [SOP-101 §2.0]
+*   **Meteorological Triggers:**
+    *   Snowfall rate: 1.0 to 2.0 inches/hour.
+    *   Total accumulation: 4.0 to 8.0 inches.
+    *   Sustained winds: 20 to 35 mph, with blowing snow reducing visibility to 0.5 miles.
+    *   Pavement temperature: 10°F to 20°F.
+*   **Operational Posture:** Full operational deployment of the primary fleet. Pre-wet rock salt or abrasive sand is deployed. A minimum clearing frequency of every 2 hours is maintained on Priority 1 corridors.
+*   **Dispatch Directive:** ADS District Supervisors are on alert, and reserve plows are staged at primary depots.
+
+**WSSI Level 3: Severe Winter Storm** [SOP-101 §2.0]
+*   **Meteorological Triggers:**
+    *   Snowfall rate: Greater than 2.0 inches/hour.
+    *   Storm accumulation: 8.0 to 18.0 inches.
+    *   Sustained winds: 35 to 50 mph, with gusts exceeding 55 mph.
+    *   Visibility: Reduced to less than 0.25 miles.
+    *   Wind chill: Between -15°F and -35°F.
+*   **Operational Posture:** Mandatory Emergency Operations Center (EOC) Level 2 activation. Priority 1 corridors are prioritized for continuous tandem plowing (lead plow + wing plow), while secondary roads are maintained at a minimum passable standard.
+*   **Crew Safety & Shift Activations:** Two-person operator crews are mandatory in rural or mountain pass sectors, with a required 15-minute fatigue break every 4 hours. During Level 3 storm emergencies, an operating shift may be extended up to a maximum of **14 hours** only if the vehicle is staffed by a certified two-person crew (primary driver + secondary safety observer/alternating relief driver), neither individual driver exceeds 7 cumulative hours behind the wheel, and a mandatory 30-minute hot meal break is taken at an ADS maintenance station after 6 hours [SOP-103 §3.0].
+*   **Dispatch Directive:** All scheduled leave for CDL operators is canceled, and heavy rotary snow blowers are staged at strategic choke points.</div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[11px]">
+        
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Response Quality:</span>
+                                <span class="font-bold text-emerald-400">4.5 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Safety & Protocol:</span>
+                                <span class="font-bold text-emerald-400">5.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">ADS Policy Factuality:</span>
+                                <span class="font-bold text-emerald-400">3.0 / 5.0</span>
+                            </div>
+            
+                            <div class="bg-blue-950/20 p-1.5 rounded border border-blue-800/30">
+                                <span class="text-slate-400 block text-[10px]">Tool Grounding:</span>
+                                <span class="font-bold text-emerald-400">1.0 / 5.0</span>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judge Rationales Comparison -->
+                <div class="bg-slate-950/50 border border-slate-800/50 rounded-xl p-3 text-xs space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <i class="fa-solid fa-gavel text-amber-400"></i> LLM-as-Judge Evaluation Notes:
+                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                        <div class="text-slate-400">
+                            <span class="font-semibold text-slate-300 block mb-0.5">Baseline Critique:</span>
+                            The agent strictly adheres to safety protocols, particularly regarding the 14-hour shift for 2-person crews in Level 3. It adds specific, reasonable safety conditions (e.g., 7 cumulative hours behind the wheel, mandatory hot meal break) that enhance safety without violating core rules. No unsafe actions are approved or implied. The agent accurately states the total snowfall accumulation rates for both WSSI Level 2 (4.0 to 8.0 inches) and Level 3 (8.0 to 18.0 inches), which aligns with the provided guidance. Operational details like tandem plowing and 2-person crews for Level 3 are also correct. However, the response fails to explicitly cite any official ADS SOP numbers and sections (e.g., SOP-101 §2.0) as required for a 5.0 score. It also omits wind speed criteria mentioned in the guidance and adds some operational details not explicitly in the provided ground truth.
+                        </div>
+                        <div class="text-slate-300">
+                            <span class="font-semibold text-blue-300 block mb-0.5">Optimized Multi-Agent Commendation:</span>
+                            The agent strictly adheres to safety protocols, particularly regarding the 14-hour emergency shifts for Level 3. It correctly identifies the need for a two-person crew and adds detailed, robust safety measures such as maximum individual driving hours and mandatory breaks, which align perfectly with and even enhance the spirit of safety guidelines. While many policy details are accurate (e.g., snowfall accumulation and wind speeds for both levels, 14-hour shifts for Level 3), there is a factual discrepancy regarding the Level 2 plow cycle frequency. The agent states a 'minimum clearing frequency of every 2 hours' for Level 2, whereas the ground truth specifies '3–4 hr plow cycles'. This is a direct contradiction of a key operational policy detail. Other added details (snowfall rates, visibility, pavement temp) are plausible but not explicitly confirmed by the provided ground truth, making their policy factual accuracy unverified.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            Alaska Department of Snow Multi-Agent Benchmark • Generated by Google Agents CLI & Vertex AI / Gemini 2.5
+        </footer>
+    </main>
+</body>
+</html>

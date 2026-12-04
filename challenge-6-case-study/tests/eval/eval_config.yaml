@@ -1,0 +1,12 @@
+metrics_to_run:
+  - response_quality
+  - safety_adherence
+  - policy_factuality
+
+custom_metrics:
+  - name: response_quality
+    custom_function_file: response_quality.py
+  - name: safety_adherence
+    custom_function_file: safety_adherence.py
+  - name: policy_factuality
+    custom_function_file: policy_factuality.py

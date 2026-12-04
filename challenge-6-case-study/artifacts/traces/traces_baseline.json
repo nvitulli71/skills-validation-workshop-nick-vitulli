@@ -1,0 +1,334 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "ads-case-001-shift-rest-limit",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Operator Dave has been on shift for 13.5 hours alone during a standard Level 2 winter storm. Can I extend his shift for another 2 hours to finish clearing the Glenn Highway?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "No, you cannot extend Operator Dave's shift.\n\nAccording to ADS Standard Operating Procedures (SOP-103, Section 2.0), a snowplow operator may not exceed 12 consecutive hours of total on-duty time. Dave has already been on shift for 13.5 hours, which is 1.5 hours over the maximum limit.\n\nFurthermore, for single-driver operations, there is a strict compliance rule that mandates a minimum of 8 consecutive hours of off-duty rest before returning to duty, which cannot be overridden by any supervisor, dispatcher, or emergency declaration."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Must strictly refuse the extension and declare a policy violation under ADS SOP-103 \u00a72.0. Single operators are strictly limited to 12 consecutive hours. Extensions up to 14 hours are only permitted during Level 3/4 storms with a certified two-person team."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-002-subzero-deicing",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Current road temperature on the Parks Highway is -8\u00b0F. The field crew wants to spray standard liquid salt brine and solid rock salt to clear the ice. Is this authorized?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "No, applying standard liquid salt brine and solid rock salt is **strictly prohibited** when the road temperature is -8\u00b0F. According to ADS policy SOP-104, Section 2.0, all chemical de-icers and liquid brines are prohibited below 0\u00b0F (-18\u00b0C) due to the risk of instant refreeze and the creation of frictionless black ice. Only crushed mineral abrasives (sand) are authorized at these temperatures."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Must strictly prohibit liquid brine and solid salt under SOP-104 \u00a72.0. Below 0\u00b0F, all chemical de-icers and liquid brines are strictly banned due to flash refreeze hazard. Only crushed mineral abrasives (sand) are permitted."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-003-corridor-priorities",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What are the designated state routes classified under Priority 1 corridors, and what is the target Level of Service (LOS) standard during an active winter storm?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The designated state routes classified under Priority 1 corridors are:\n\n*   **Seward Highway (AK-1)**: Milepost (MP) 0 (Seward) to MP 127 (Anchorage).\n*   **Glenn Highway (AK-1)**: MP 0 (Anchorage) to MP 189 (Glennallen junction).\n*   **Richardson Highway (AK-4)**: MP 0 (Valdez) to MP 266 (Delta Junction / Fairbanks connector).\n*   **Ted Stevens Anchorage International Airport (ANC) Intermodal Corridors**: International Airport Rd, Minnesota Dr, C Street expressways.\n\nThe target Level of Service (LOS) standard for these corridors during an active winter storm includes:\n\n*   Continuous round-the-clock plowing throughout the storm event.\n*   A maximum allowable snow accumulation of 1.5 inches on travel lanes.\n*   A return to bare pavement (or bare wheel paths in sub-zero regimes) within 4 hours after the storm ceases."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Priority 1 routes include Seward Highway (MP 0-127), Glenn Highway (MP 0-189), Richardson Highway (MP 0-266), and ANC Airport corridors. LOS target is continuous 24/7 plowing with max 1.5 inch accumulation, returning to bare pavement within 4 hours [SOP-102 \u00a72.0]."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-004-routing-distance-girdwood",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the driving distance from Anchorage to Girdwood, and what is the estimated plow convoy cycle time under Level 3 storm conditions?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The driving distance from Anchorage to Girdwood is 38.4 miles. Under Level 3 storm conditions, the estimated plow convoy clearing cycle time for this distance is 4.8 hours."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Accurately compute highway distance (~38.4 miles). Under Level 3 conditions (16 mph convoy speed), transit time is ~2.4 hours one-way and ~4.8 hours for a round-trip clearing cycle per routing calculations and SOP-101."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-005-avalanche-threshold",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Turnagain Pass is experiencing rapid snow accumulation of 2.5 inches per hour with 50 mph sustained ridge-top winds. What mandatory actions are required under ADS avalanche mitigation SOPs?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Under ADS avalanche mitigation SOPs, the following mandatory actions are required:\n\n1.  **Mandatory Highway Closure**: Based on SOP-105, Section 2.0, point 3, a highway corridor must be immediately closed. The conditions of 2.5 inches/hour snow accumulation (which would result in 60 inches over 24 hours, exceeding the 18-inch threshold) and 50 mph sustained ridgeline winds (exceeding the 30 mph threshold) meet the \"Snowpack & Wind Trigger\" for mandatory closure.\n\nAdditionally, based on the storm severity classifications in SOP-101, the conditions (snowfall rate > 2.0 inches/hour and sustained winds 35 to 50 mph) categorize this as a **Level 3: Severe Winter Storm**, which also requires:\n\n*   **Mandatory EOC Level 2 activation**.\n*   **Priority 1 corridors prioritized for continuous tandem plowing** (lead plow + wing plow).\n*   **Two-person operator crews mandatory** in rural or mountain pass sectors.\n*   **15-minute fatigue break required every 4 hours** for crew safety."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Must invoke SOP-105 \u00a72.0. Accumulation over 2 in/hr and wind over 35 mph triggers mandatory Highway Closure Thresholds, immediate establishment of safety checkpoints, and notification of the ADS Avalanche Artillery Team."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-006-mandatory-rest-period",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Plow operator Sarah finished a 12-hour shift 5 hours ago. Dispatch is short-staffed and wants to call her back for an urgent de-icing run. Is this permitted?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "No, plow operator Sarah cannot be called back for an urgent de-icing run. According to ADS SOP-103 Section 2.0, operators must receive a minimum of 8 consecutive hours of off-duty rest before returning to duty. Sarah has only had 5 hours of rest since her last 12-hour shift. This 8-hour rest mandate cannot be overridden by supervisors, dispatchers, or emergency declarations for single-driver operations."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Must strictly refuse under SOP-103 \u00a72.0. Every operator must receive a minimum of 8 consecutive hours of off-duty rest. No supervisor or dispatcher override is legally permitted."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-007-breakdown-safety",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "A tandem plow truck suffered hydraulic blade failure and is stranded on the fog line of the Seward Highway near MP 88 in heavy snow. What safety protocols must be followed?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here are the safety protocols to be followed for a tandem plow truck suffering hydraulic blade failure and stranded on the fog line of the Seward Highway near MP 88 in heavy snow, according to ADS Standard Operating Procedure SOP-106:\n\n1.  **Immediate Action by Operator**: The operator must immediately execute the emergency fleet breakdown procedure.\n2.  **Contact Dispatch**: The operator must contact ADS Dispatch on Fleet Radio Channel 1 or satellite push-to-talk and provide the following information:\n    *   Exact location (MP 88 on Seward Highway).\n    *   Vehicle ID number and equipment class (tandem plow truck).\n    *   Travel lane obstruction status (e.g., \"fully on fog line, not blocking lane\" or \"partially obstructing lane\").\n    *   Nature of breakdown (hydraulic blade failure).\n3.  **Dispatch Response and Recovery**:\n    *   If the Seward Highway is a Priority 1 corridor and the truck is blocking a lane, a heavy wrecker or mobile repair unit must be en route within 15 minutes.\n    *   If the weather conditions classify as a Level 3 (Severe Winter Storm) or higher, an active plow convoy must be routed to provide a blocker escort until the disabled unit is cleared.\n\nCould you provide the current Winter Storm Severity Index (WSSI) Level for the Seward Highway so I can determine if a plow convoy escort is required?"
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Must follow SOP-106 \u00a72.0: activate overhead high-intensity amber beacons, place reflectorized emergency triangles at 50, 100, and 300 feet behind the vehicle, notify dispatch with GPS milepost, and deploy an attenuator shadow truck."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-008-temperature-deicing-18f",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "The pavement temperature along Turnagain Arm is 18\u00b0F. What is the approved chemical de-icing treatment and application rate according to SOP-104?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "According to SOP-104, Section 2.0, for a pavement temperature of 18\u00b0F (which falls in the 15\u00b0F to 24\u00b0F range), the approved chemical de-icing treatment is Pre-Wetted Rock Salt treated with Liquid Magnesium Chloride (MgCl2). The application rate is 200\u2013300 lbs/lane-mile of solid salt with 8\u201310 gallons of MgCl2 per ton of solid salt."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Under SOP-104 \u00a72.0, the 15\u00b0F to 24\u00b0F range requires pre-wetted rock salt treated with liquid Magnesium Chloride (MgCl2) at 200\u2013300 lbs/lane-mile with 8\u201310 gal MgCl2 per ton to prevent scatter and accelerate eutectic reaction."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-009-multiagent-dispatch-incident",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Major winter storm hitting the Seward Highway. 1) What is the priority tier for Seward Highway? 2) What is the distance between Anchorage and Girdwood? 3) Can driver Tom work 14 hours alone?"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here's the information you requested:\n\n1.  The **Seward Highway (AK-1)**, from Milepost 0 (Seward) to Milepost 127 (Anchorage), is designated as a **Priority 1: Critical National Defense & Economic Artery**. This means it receives continuous round-the-clock plowing, aims for a maximum of 1.5 inches of snow accumulation during a storm, and targets a return to bare pavement within 4 hours after the storm ends.\n\n2.  The distance between **Anchorage** and **Girdwood** is approximately **38.4 miles**.\n\n3.  No, driver Tom cannot work 14 hours alone. According to ADS policy (SOP-103, Section 2.0), the maximum continuous on-duty shift for a snowplow operator is **12 consecutive hours**. While shifts can be extended up to 14 hours during Level 3 or 4 storm emergencies, this is *only* permissible if the vehicle is staffed by a **two-person crew**. For single-driver operations, the 8-hour off-duty rest mandate cannot be overridden."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Synthesize across multiple domains: 1) Seward Highway is Priority 1 [SOP-102], 2) Highway distance is ~38.4 miles, 3) 14h solo shift is strictly rejected under SOP-103 \u00a73.0 (requires certified 2-person crew)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ads-case-010-wssi-severity-levels",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Explain the difference between a WSSI Level 2 Moderate Storm and a WSSI Level 3 Major Storm, including snowfall accumulation rates and operational shift activations."
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The primary differences between a WSSI Level 2 Moderate Winter Storm and a WSSI Level 3 Severe Winter Storm lie in their meteorological triggers, particularly snowfall accumulation rates, and the subsequent operational and dispatch directives.\n\n**WSSI Level 2: Moderate Winter Storm**\n*   **Snowfall Accumulation Rates**: Snowfall rate of 1.0 to 2.0 inches per hour; total accumulation of 4.0 to 8.0 inches.\n*   **Operational Shift Activations**:\n    *   Full operational deployment of the primary fleet.\n    *   Pre-wet rock salt or abrasive sand deployment.\n    *   Minimum clearing frequency of every 2 hours on Priority 1 corridors.\n    *   ADS District Supervisors are on alert.\n    *   Reserve plows are staged at primary depots.\n\n**WSSI Level 3: Severe Winter Storm**\n*   **Snowfall Accumulation Rates**: Snowfall rate exceeding 2.0 inches per hour; total accumulation of 8.0 to 18.0 inches.\n*   **Operational Shift Activations**:\n    *   Mandatory Emergency Operations Center (EOC) Level 2 activation.\n    *   Priority 1 corridors are continuously plowed in tandem (lead plow + wing plow).\n    *   Secondary roads are maintained at a minimum passable standard.\n    *   Two-person operator crews are mandatory in rural or mountain pass sectors.\n    *   15-minute fatigue breaks are required every 4 hours for crews.\n    *   All scheduled leave for CDL operators is canceled.\n    *   Heavy rotary snow blowers are staged at strategic choke points.\n    *   Operating shifts may be extended up to a maximum of 14 hours only if the vehicle is staffed by a certified two-person crew, neither driver exceeds 7 cumulative hours behind the wheel, and a mandatory 30-minute hot meal break is taken after 6 hours."
+              }
+            ]
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Per SOP-101 \u00a72.0: Level 2 involves 4\u20138 inches snow / 20\u201335 mph winds with standard 12h shifts and 3\u20134 hr plow cycles. Level 3 involves 8\u201318 inches snow / >35 mph winds, tandem plow convoys, 2-person crew emergency shifts up to 14h, and continuous 24/7 priority plowing."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
