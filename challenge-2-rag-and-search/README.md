@@ -62,10 +62,11 @@ gcloud storage cp data/slap_ball_faqs.jsonl gs://YOUR_BUCKET_NAME/
 
 ### Step 3: Configure `.env`
 ```bash
-GOOGLE_GENAI_USE_VERTEXAI=True
+GOOGLE_GENAI_USE_VERTEXAI=true
 GOOGLE_CLOUD_PROJECT=your-gcp-project-id
-GOOGLE_CLOUD_LOCATION=global
+GOOGLE_CLOUD_LOCATION=us-east1
 DATASTORE_ID=projects/your-project-id/locations/global/collections/default_collection/dataStores/slap-ball-faq-store
+MODEL_NAME=gemini-2.5-flash
 ```
 
 ---
@@ -108,8 +109,15 @@ root_agent = Agent(
 
 ---
 
-## 4. Running the Demo
+## 4. Running the Tests & Demo
 
+### Run Automated Unit Tests
 ```bash
-python3 app/demo_runner.py
+uv run pytest
+```
+*Result: 5/5 unit tests passing.*
+
+### Run Multi-Agent Interactive / CLI Demo
+```bash
+uv run python main.py
 ```
