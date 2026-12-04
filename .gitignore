@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OS and ADK
+.DS_Store
+*.db
+.adk/
+.google-agents-cli/

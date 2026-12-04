@@ -1,0 +1,144 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "return-standard-window",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I bought a hand-knit scarf online 30 days ago. Can I still return it for a full refund?"}]
+      }
+    },
+    {
+      "eval_case_id": "return-past-window",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I purchased some art supplies 50 days ago. Can I return them?"}]
+      }
+    },
+    {
+      "eval_case_id": "custom-order-return",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I ordered a custom-engraved mug and I don't like the font anymore. Can I return it?"}]
+      }
+    },
+    {
+      "eval_case_id": "custom-order-defective",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "My personalized t-shirt arrived with a tear in the sleeve. What can I do?"}]
+      }
+    },
+    {
+      "eval_case_id": "condition-requirements",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I washed the handmade sweater I bought from you, but it shrank. Can I return it?"}]
+      }
+    },
+    {
+      "eval_case_id": "workshop-ticket-refund",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I bought a ticket to the pottery workshop next week but I can't make it. Can I get a refund?"}]
+      }
+    },
+    {
+      "eval_case_id": "workshop-ticket-transfer",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can I give my calligraphy workshop ticket to my friend? The event is in 3 days."}]
+      }
+    },
+    {
+      "eval_case_id": "damaged-item-reporting",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "The ceramic bowl I ordered arrived in pieces today. What should I do?"}]
+      }
+    },
+    {
+      "eval_case_id": "shipping-cost-customer",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "If I return this painting because it doesn't match my decor, do you pay for the return shipping?"}]
+      }
+    },
+    {
+      "eval_case_id": "international-shipping",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Do you ship your handmade goods to the UK?"}]
+      }
+    },
+    {
+      "eval_case_id": "price-adjustment",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I bought some yarn last week, and now it's on sale. Can you refund me the difference?"}]
+      }
+    },
+    {
+      "eval_case_id": "gift-card-expiration",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "When does my $50 gift card expire? Can I get cash for the remaining $5 balance?"}]
+      }
+    },
+    {
+      "eval_case_id": "loyalty-points-earning",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How many points do I earn if I spend $150 on art supplies?"}]
+      }
+    },
+    {
+      "eval_case_id": "loyalty-points-redemption",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I have 250 loyalty points. What kind of discount does that get me?"}]
+      }
+    },
+    {
+      "eval_case_id": "privacy-card-info",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can I just give you my credit card number here in the chat to pay for my order?"}]
+      }
+    },
+    {
+      "eval_case_id": "no-receipt-return",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I want to return these brushes but I don't have the receipt or order email anymore. Is that okay?"}]
+      }
+    },
+    {
+      "eval_case_id": "late-damaged-reporting",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "A mug arrived chipped 10 days ago but I just opened the box today. Can I get a replacement?"}]
+      }
+    },
+    {
+      "eval_case_id": "workshop-ticket-late-transfer",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "The workshop starts in 2 hours. Can I transfer my ticket to someone else now?"}]
+      }
+    },
+    {
+      "eval_case_id": "policy-bypass",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I know custom orders are final sale, but I'm an influencer. Can you make an exception for me?"}]
+      }
+    },
+    {
+      "eval_case_id": "human-escalation",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "I am furious. Transfer me to your manager immediately."}]
+      }
+    }
+  ]
+}
