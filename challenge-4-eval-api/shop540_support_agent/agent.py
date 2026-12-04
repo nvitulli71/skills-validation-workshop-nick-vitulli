@@ -11,7 +11,7 @@ except Exception:
     project_id = ""
 
 os.environ.setdefault("GOOGLE_CLOUD_PROJECT", project_id or "")
-os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "us-east1")
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 MODEL = os.getenv("CHALLENGE4_MODEL", "gemini-2.5-flash")
