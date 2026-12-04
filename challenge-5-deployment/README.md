@@ -57,7 +57,7 @@ challenge-5-deployment/
 uv run pytest tests/unit
 
 # Run live integration test against Gemini
-uv run pytest tests/integration/test_agent.py
+uv run pytest tests/integration/test_agent_stream.py
 ```
 
 ### Local Interactive Run

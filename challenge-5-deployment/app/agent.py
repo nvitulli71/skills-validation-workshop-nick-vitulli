@@ -27,7 +27,7 @@ except Exception:
     project_id = ""
 
 os.environ.setdefault("GOOGLE_CLOUD_PROJECT", project_id or "qwiklabs-gcp-03-2737ef5429d6")
-os.environ.setdefault("GOOGLE_CLOUD_LOCATION", os.getenv("GCP_REGION", "us-central1"))
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", os.getenv("GCP_REGION", "us-east1"))
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 MODEL = os.getenv("AGENT_MODEL", "gemini-2.5-flash")

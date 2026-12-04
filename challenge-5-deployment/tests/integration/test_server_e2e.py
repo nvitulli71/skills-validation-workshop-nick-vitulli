@@ -70,6 +70,8 @@ def start_server() -> subprocess.Popen[str]:
     ]
     env = os.environ.copy()
     env["INTEGRATION_TEST"] = "TRUE"
+    env["GOOGLE_CLOUD_LOCATION"] = "us-east1"
+    env["GOOGLE_CLOUD_PROJECT"] = "qwiklabs-gcp-03-2737ef5429d6"
     # Advertise a loopback URL so the A2A client can reach the card's transport.
     env["APP_URL"] = BASE_URL
     process = subprocess.Popen(
@@ -125,6 +127,14 @@ def server_fixture(request: Any) -> Iterator[subprocess.Popen[str]]:
 
     request.addfinalizer(stop_server)
     yield server_process
+
+
+@pytest.fixture(autouse=True)
+def rate_limit_delay() -> Iterator[None]:
+    """Pace tests to prevent Vertex AI per-minute quota exhaustion."""
+    time.sleep(3)
+    yield
+    time.sleep(3)
 
 
 def test_adk_run_sse(server_fixture: subprocess.Popen[str]) -> None:
@@ -241,7 +251,7 @@ def test_reasoning_engine_stream(server_fixture: subprocess.Popen[str]) -> None:
     )
     assert response.status_code == 200
 
-    events = [json.loads(line) for line in response.text.splitlines() if line.strip()]
+    events = [json.loads(line.decode("utf-8")) for line in response.iter_lines() if line and line.strip()]
     assert events, "No events from reasoning_engine adapter"
     has_text = any(
         (event.get("content") or {}).get("parts")
@@ -265,7 +275,7 @@ def test_reasoning_engine_sync_stream(server_fixture: subprocess.Popen[str]) -> 
     )
     assert response.status_code == 200
 
-    events = [json.loads(line) for line in response.text.splitlines() if line.strip()]
+    events = [json.loads(line.decode("utf-8")) for line in response.iter_lines() if line and line.strip()]
     assert events, "No events from reasoning_engine adapter"
     has_text = any(
         (event.get("content") or {}).get("parts")
