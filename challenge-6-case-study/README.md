@@ -1,93 +1,94 @@
-# challenge-6-case-study
+# Challenge 6: Case Study — Alaska Department of Snow (ADS) Multi-Agent System
 
-Simple ReAct agent
-Agent generated with `agents-cli` version `1.8.0`
-
-## Project Structure
-
-```
-challenge-6-case-study/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   ├── fast_api_app.py        # FastAPI Backend server
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
-```
-
-> 💡 **Tip:** Use [Antigravity CLI](https://antigravity.google/) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
-
-## Requirements
-
-Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
-
-
-## Quick Start
-
-Install `agents-cli` and its skills if not already installed:
-
-```bash
-uvx google-agents-cli setup
-```
-
-Install required packages:
-
-```bash
-agents-cli install
-```
-
-Test the agent with a local web server:
-
-```bash
-agents-cli playground
-```
-
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        |
-| `agents-cli deploy`  | Deploy agent to Cloud Run                                                                   || [A2A Inspector](https://github.com/a2aproject/a2a-inspector) | Launch A2A Protocol Inspector                                                        |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
+An enterprise-grade Emergency Operations Center (EOC) multi-agent system for the Alaska Department of Transportation & Public Facilities / Department of Snow (ADS). Built with Google ADK (Agent Development Kit), FastMCP, and Vertex AI (`gemini-2.5-flash`), this system coordinates real-time emergency responses across Alaska highway corridors (Seward Highway, Turnagain Pass, Thompson Pass, etc.) during severe winter weather events.
 
 ---
 
-## Development
+## 🏗 Architecture Overview
 
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
-
-## Deployment
-
-```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
+```
+                      +---------------------------------------+
+                      |       EOC Root Coordinator            |
+                      |            (root_agent)               |
+                      +-------------------+-------------------+
+                                          |
+        +------------------+--------------+---------------+------------------+
+        |                  |                              |                  |
+        v                  v                              v                  v
++---------------+  +---------------+              +---------------+  +---------------+
+|  Road Status  |  | Routing Agent |              | Policy Agent  |  | Dispatch Agent|
+|     Agent     |  | (OpenRoute)   |              | (ADS SOP RAG) |  | (Fleet Ops)   |
++-------+-------+  +-------+-------+              +-------+-------+  +-------+-------+
+        |                  |                              |                  |
+        v                  v                              v                  v
++---------------+  +---------------+              +---------------+  +---------------+
+| Weather MCP   |  | Routing MCP   |              | Policy Search |  | Shift & Equipment|
+| (NWS API)     |  | (OSRM/Nominat)|              | (RAG Tool)    |  | Dispatch Tools|
++---------------+  +---------------+              +---------------+  +---------------+
 ```
 
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
+---
 
-## Observability
+## 🤖 Agent Roster & Capabilities
 
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
+| Agent Name | Role & Responsibility | Core Tools / Integrations |
+| :--- | :--- | :--- |
+| **`root_agent`** | **EOC Incident Commander**: Synthesizes inputs across weather, routing, policy, and dispatch to generate operational incident briefs and action plans. | Sub-agent transfers (`road_status_agent`, `routing_agent`, `policy_agent`, `dispatch_agent`), `google_search` |
+| **`road_status_agent`** | **Road Weather Specialist**: Fetches real-time National Weather Service (NWS) forecasts, alerts, and airport station sensor data. | `weather_mcp_toolset` (`get_point_forecast`, `get_active_alerts`, `get_station_conditions`, `get_corridor_weather`) |
+| **`routing_agent`** | **Corridor Navigation Specialist**: Geocodes locations and calculates driving distances, travel times, and alternate routes. | `routing_mcp_toolset` (`geocode_location`, `calculate_route`) |
+| **`policy_agent`** | **Standard Operating Procedure Specialist**: Searches ADS policy manuals, plow priority tiers, and emergency protocols. | `ads_rag_search` |
+| **`dispatch_agent`** | **Fleet & Crew Operations Specialist**: Verifies driver shift compliance (FMCSA 14-hr rule), checks depot equipment availability, and issues dispatch orders. | `verify_driver_shift_compliance`, `get_depot_equipment_status`, `generate_dispatch_order` |
 
-## A2A Inspector
+---
 
-This agent supports the [A2A Protocol](https://a2a-protocol.org/). Use the [A2A Inspector](https://github.com/a2aproject/a2a-inspector) to test interoperability.
-See the [A2A Inspector docs](https://github.com/a2aproject/a2a-inspector) for details.
+## 🚀 Quick Start
+
+### 1. Requirements & Setup
+
+Ensure you have `uv` installed. Install dependencies and activate the environment:
+
+```bash
+uv sync
+```
+
+### 2. Environment Configuration
+
+Copy `.env.example` to `.env` and verify GCP project and region configuration:
+
+```bash
+cp .env.example .env
+```
+
+```env
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT=your-gcp-project-id
+GOOGLE_CLOUD_LOCATION=us-east1
+MODEL_NAME=gemini-2.5-flash
+```
+
+---
+
+## 🧪 Testing
+
+Run unit tests:
+
+```bash
+uv run pytest tests/unit
+```
+
+Run integration and end-to-end server tests:
+
+```bash
+uv run pytest tests/integration
+```
+
+---
+
+## 📡 API & A2A Interoperability
+
+The service exposes both ADK SSE streaming endpoints and the standard **A2A Protocol** interface for multi-agent interoperability:
+
+- **FastAPI App**: `app/fast_api_app.py`
+- **Native ADK SSE Route**: `POST /run_sse`
+- **A2A RPC Route**: `POST /a2a/app/`
+- **A2A Agent Card**: `GET /a2a/app/.well-known/agent-card.json`
